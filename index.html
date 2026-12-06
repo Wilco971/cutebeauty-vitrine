@@ -75,7 +75,14 @@ header.on{background:#fbf7f4ee;backdrop-filter:blur(10px);color:var(--ink);box-s
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;color:var(--sink,#fff);isolation:isolate}
 .sbg,.wipe{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,var(--b2),var(--b1))}
 .sbg{z-index:-5}
-.wipe{z-index:-4;opacity:0;will-change:opacity}
+.wipe{display:none}
+.flood{position:absolute;inset:0;z-index:6;background:radial-gradient(120% 90% at 50% 45%,var(--fb2),var(--fb1));clip-path:inset(0 100% 0 0);pointer-events:none;visibility:hidden}
+.fl-sh,.fl-rim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;visibility:hidden;overflow:visible}
+.fl-sh{z-index:6}.fl-rim{z-index:6}
+.fl-sh path{fill:none;stroke:#000;stroke-opacity:.28;stroke-width:26;filter:blur(9px)}
+.fl-rim path{fill:none;stroke-width:3.5;stroke-linecap:round}
+.stage.flooding .flood,.stage.flooding .fl-sh,.stage.flooding .fl-rim{visibility:visible}
+
 .wipe svg{display:none}
 .wipe.go{transition:opacity .7s ease;opacity:1}
 .words{position:absolute;inset:0;z-index:-3;font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:.84;pointer-events:none}
@@ -255,7 +262,7 @@ header.lite{color:#2a1517}header.lite .logo span{color:#a87b2e}
 <section class="story" id="story" aria-label="Les 10 duos du gloss 2 en 1">
  <div class="stage" id="stage">
   <div class="sbg" id="sbg"></div>
-  <div class="wipe" id="wipe"><svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path id="drip" d="M0 0H1200V18C1170 18 1162 70 1140 70S1112 22 1090 22 1060 40 1040 40 1015 10 990 10 965 96 940 96 912 30 890 30 860 50 840 50 812 14 790 14 760 80 735 80 705 26 680 26 650 44 630 44 605 8 580 8 552 104 525 104 500 34 480 34 452 52 430 52 405 12 380 12 352 74 328 74 300 20 280 20 254 46 232 46 206 6 182 6 156 88 130 88 104 28 84 28 58 50 38 50 18 14 0 14Z"/></svg></div>
+  <div class="wipe" id="wipe"></div>
   <div class="words" aria-hidden="true"><span class="w1" id="w1"></span><span class="w2" id="w2"></span></div>
   <div class="parts back" id="pb" aria-hidden="true"></div>
   <svg class="rib b" viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#7a5a22"/><stop offset=".5" stop-color="#e8c77a"/><stop offset="1" stop-color="#8a6527"/></linearGradient></defs><path d="M40 250C40 120 360 110 360 205" stroke="url(#gd)" opacity=".75"/></svg>
@@ -273,6 +280,7 @@ header.lite{color:#2a1517}header.lite .logo span{color:#a87b2e}
    <div class="badge"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#circ">CUTE BEAUTY · GLOSS 2 EN 1 · MAT & BRILLANT ·</textPath></text></svg><b id="bnum">01</b></div>
    <dl class="spec" id="spec"></dl>
   </div>
+  <svg class="fl-sh" id="flSh" aria-hidden="true"><path id="flShP"/></svg><div class="flood" id="flood" aria-hidden="true"></div><svg class="fl-rim" id="flRim" aria-hidden="true"><path id="flRimP"/><g id="flDrops"></g></svg>
   <span class="sbrand">CUTE BEAUTY®</span>
   <div class="sfoot">
    <div class="prog"><span id="pnum">01 / 10</span><span class="bars" id="bars"></span></div>
@@ -579,16 +587,34 @@ function fill(i){
  particles(s,i);
 }
 
-let cur=0,busy=false,want=0;
+const rm2=matchMedia('(prefers-reduced-motion:reduce)').matches;let cur=0,busy=false,want=0;
 colors(sbg,S[0]);fill(0);
 function go(i){
  if(busy||i===cur)return; busy=true; const s=S[i];
- colors(wipe,s); $('drip').setAttribute('fill',s.b1); wipe.style.background=`linear-gradient(${s.b2},${s.b1})`;
- clearTimeout(openT);stage.classList.remove('open'); stage.classList.add('out'); scatter(); wipe.classList.add('go');
- setTimeout(()=>{stage.classList.remove('out');stage.classList.add('pre');fill(i);cur=i;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.remove('pre')))},560);
- setTimeout(()=>{colors(sbg,s);wipe.classList.remove('go');wipe.style.transition='none';wipe.style.opacity='0';
-  requestAnimationFrame(()=>{wipe.style.transition='';wipe.style.opacity='';busy=false;if(want!==cur)go(want)})},1050);
+ const fl=$('flood'),W=stage.clientWidth,H=stage.clientHeight,A=Math.max(26,W*.045),mob=W<860;
+ fl.style.setProperty('--fb1',s.b1);fl.style.setProperty('--fb2',s.b2);
+ const rim=$('flRimP');rim.setAttribute('stroke',shade(s.b2,.45));rim.setAttribute('stroke-opacity','.85');
+ const D=Array.from({length:mob?6:10},()=>({y:Math.random()*H,r:3+Math.random()*(mob?5:8),o:8+Math.random()*28,ph:Math.random()*6}));
+ $('flDrops').innerHTML=D.map(()=>`<circle fill="${s.b1}"/><circle fill="#fff" opacity=".7"/>`).join('');
+ const cs=$('flDrops').children;
+ const ph=[Math.random()*6,Math.random()*6,Math.random()*6],DUR=rm2?10:760,t0=performance.now();
+ clearTimeout(openT);stage.classList.add('flooding');
+ const edge=(y,X,t)=>X+A*(.55*Math.sin(y/H*Math.PI*2.1+ph[0]+t*5)+.3*Math.sin(y/H*Math.PI*5.3+ph[1]-t*7)+.15*Math.sin(y/H*Math.PI*11+ph[2]+t*9));
+ function frame(now){
+  const t=Math.min(1,(now-t0)/DUR),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,X=-A*1.6+e*(W+A*3.2);
+  let d='M0 0',ln='';const n=mob?28:44;
+  for(let k=0;k<=n;k++){const y=-10+k*(H+20)/n,x=edge(y,X,t);d+=` L${x.toFixed(1)} ${y.toFixed(1)}`;ln+=(k?' L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+  d+=` L0 ${H+10} Z`;
+  fl.style.clipPath=`path('${d}')`;$('flShP').setAttribute('d',ln);rim.setAttribute('d',ln);
+  D.forEach((p,k)=>{const x=edge(p.y,X,t)+p.o*(1-t*.6)+Math.sin(t*8+p.ph)*4,y=p.y+Math.sin(t*6+p.ph)*6;
+   cs[2*k].setAttribute('cx',x);cs[2*k].setAttribute('cy',y);cs[2*k].setAttribute('r',p.r*(t<.92?1:(1-t)/.08));
+   cs[2*k+1].setAttribute('cx',x-p.r*.35);cs[2*k+1].setAttribute('cy',y-p.r*.35);cs[2*k+1].setAttribute('r',p.r*.28*(t<.92?1:(1-t)/.08))});
+  if(t<1){requestAnimationFrame(frame);return}
+  colors(sbg,s);stage.classList.add('pre');fill(i);cur=i;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{stage.classList.remove('flooding');fl.style.clipPath='inset(0 100% 0 0)';stage.classList.remove('pre');
+   setTimeout(()=>{busy=false;if(want!==cur)go(want)},380)}));
+ }
+ requestAnimationFrame(frame);
 }
 function scene(){
  const r=story.getBoundingClientRect(),span=story.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/span));

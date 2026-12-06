@@ -399,6 +399,7 @@ tick();setInterval(tick,1000);
 /* barre d'achat collante */
 const st=$('sticky');new IntersectionObserver(([e])=>st.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)).observe($('buy'));
 
+{const q=new URLSearchParams(location.search).get('duo'),f=S.find(x=>x.k===q);if(f){cur=f;document.querySelectorAll('#sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===q))}}
 drawGal();paint(false);
 }
 </script>

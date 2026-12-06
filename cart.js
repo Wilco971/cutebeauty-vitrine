@@ -34,7 +34,7 @@ const css=`
 .cbd-go:hover{filter:brightness(1.1)}
 .cbd-pay{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}.cbd-pay span{border:1px solid #ead9d2;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;color:#76605d}
 .cbd-toast{position:fixed;left:50%;bottom:24px;z-index:95;translate:-50% 220%;background:#2a1517;color:#fff;border-radius:999px;padding:12px 20px;font:600 15px "DM Sans",sans-serif;display:flex;gap:10px;align-items:center;transition:translate .4s cubic-bezier(.3,1.3,.4,1);box-shadow:0 10px 30px -10px #0008;white-space:nowrap}
-.cbd-toast.on{translate:-50% 0}
+.cbd-toast:not(.on){visibility:hidden;transition:translate .4s,visibility 0s .4s}.cbd-toast.on{translate:-50% 0}
 .cb-cart{position:relative;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 16px 0 13px;border-radius:999px;font:700 15px 'DM Sans',sans-serif;border:0;background:#fff;color:#2a1517;cursor:pointer;flex:none;box-shadow:0 4px 14px -6px #0005}
 .cb-cart svg{width:22px;height:22px;flex:none}@media(max-width:420px){.cb-cart .cb-l{display:none}.cb-cart{padding:0 12px}}
 .cb-cart .cb-n{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#7a0f1c;color:#fff;font:700 11px/20px "DM Sans",sans-serif;text-align:center;padding:0 5px;transition:transform .3s cubic-bezier(.3,1.5,.4,1)}

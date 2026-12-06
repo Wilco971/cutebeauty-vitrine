@@ -169,7 +169,29 @@ html.js .statement:not(.in) h2 span{transform:translateY(60%);opacity:0}
 .statement p{color:var(--mute);font-size:18px;max-width:46ch;margin:26px auto 0}
 .statement .lips{display:flex;justify-content:center;gap:10px;margin-bottom:34px}
 .statement .lips i{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--m) 50%,var(--g) 50%);box-shadow:0 6px 16px -6px #0005;transition:transform .8s cubic-bezier(.3,1.4,.4,1)}
-html.js .statement:not(.in) .lips i{transform:scale(0)}
+.statement .lips button{width:52px;height:52px;border-radius:50%;border:3px solid #fbf3ee;padding:0;cursor:pointer;background:linear-gradient(135deg,var(--m) 50%,var(--g) 50%);box-shadow:0 6px 16px -6px #0005;transition:transform .8s cubic-bezier(.3,1.4,.4,1),box-shadow .25s}
+.statement .lips button:hover{transform:translateY(-4px) scale(1.06)}
+.statement .lips button[aria-pressed=true]{box-shadow:0 0 0 2px #2a1517,0 10px 20px -8px #0006;transform:translateY(-6px) scale(1.1)}
+html.js .statement:not(.in) .lips button{transform:scale(0)}
+.statement .lips{flex-wrap:wrap}
+.pick{max-width:1060px;margin:44px auto 0;display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:center;background:#fff;border-radius:28px;padding:18px;box-shadow:0 30px 60px -36px #4a101866;text-align:left;--c:#c21e21}
+.pk-tube{position:relative;height:300px;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--c) 22%,#fff),#f6f0ea 70%);border-radius:20px;overflow:hidden}
+.pk-tube img{position:absolute;inset:5%;height:90%;width:90%;object-fit:contain;filter:drop-shadow(0 18px 16px #0004);animation:pkIn .7s cubic-bezier(.3,1.4,.4,1)}
+.pk-lip{margin:0;position:relative;border-radius:20px;overflow:hidden;height:300px}
+.pk-lip img{width:100%;height:100%;object-fit:cover;animation:pkFade .6s ease}
+.pk-lip figcaption{position:absolute;left:10px;bottom:10px;background:#fffffff2;border-radius:10px;padding:5px 10px;font-size:13px;line-height:1.3;color:#2a1517}.pk-lip figcaption b{display:block;font-size:14px}
+.pk-info{padding:6px 10px}
+.pk-n{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--mute);margin:0 0 6px}
+.pk-info h3{font-size:clamp(26px,2.6vw,34px);color:#2a1517;margin:0 0 8px}
+.pk-d{font-size:15px!important;margin:0 0 10px!important;max-width:none!important}
+.pk-p{font:700 22px "DM Sans",sans-serif!important;color:#2a1517!important;margin:0 0 14px!important}
+.pk-add{border:0;cursor:pointer;font:700 16px "DM Sans",sans-serif;background:var(--c)!important;width:100%}
+.pk-l{display:inline-block;margin-top:10px;font-weight:600;font-size:15px;color:#2a1517;text-underline-offset:4px}
+@keyframes pkIn{from{transform:translateY(30px) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes pkFade{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+@media(max-width:900px){.pick{grid-template-columns:110px minmax(0,1fr) minmax(0,1fr)}.pk-info{grid-column:1/-1}.pk-tube,.pk-lip{height:220px}}
+@media(max-width:560px){.pick{grid-template-columns:90px minmax(0,1fr);padding:12px;gap:10px}.pk-tube{grid-row:span 2;height:auto;align-self:stretch}.pk-lip{height:140px}.statement .lips button{width:44px;height:44px}}
+
 </style>
 <style>
 .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#f1d2a8 url(img/hero_bg.webp) left center/cover;isolation:isolate}
@@ -260,9 +282,16 @@ header.lite{color:#2a1517}header.lite .logo span{color:#a87b2e}
  </div>
 </section>
 <section class="statement" id="statement">
- <div class="lips" id="lips" aria-hidden="true"></div>
+ <div class="lips" id="lips" role="group" aria-label="Choisir un duo de teintes"></div>
  <h2><span>Un</span> <span>tube.</span><br><span>Deux</span> <span><em>humeurs.</em></span></h2>
- <p>Dix duos pensés pour toutes les carnations, du nude doré au rouge des grands soirs.</p>
+ <p>Dix duos pensés pour toutes les carnations, du nude doré au rouge des grands soirs. Touchez une couleur pour la découvrir.</p>
+ <div class="pick" id="pick" aria-live="polite">
+  <div class="pk-tube"><img id="pkT" alt=""></div>
+  <figure class="pk-lip"><img id="pkM" alt=""><figcaption><b>Mat</b><span id="pkMn"></span></figcaption></figure>
+  <figure class="pk-lip"><img id="pkG" alt=""><figcaption><b>Gloss</b><span id="pkGn"></span></figcaption></figure>
+  <div class="pk-info"><p class="pk-n" id="pkN"></p><h3 id="pkTi"></h3><p class="pk-d" id="pkD"></p><p class="pk-p">19,99 €</p>
+   <button class="btn pk-add" id="pkAdd" type="button">Ajouter au panier</button><a class="pk-l" id="pkL" href="produit.html">Voir le détail</a></div>
+ </div>
 </section>
 
 <div class="ticker" aria-hidden="true"><div><span>Mat & brillant</span><span>10 duos, 20 teintes</span><span>Formule vegan</span><span>Non testé sur les animaux</span><span>Toutes les carnations</span><span>Curcuma & citron</span><span>Mat & brillant</span><span>10 duos, 20 teintes</span><span>Formule vegan</span><span>Non testé sur les animaux</span><span>Toutes les carnations</span><span>Curcuma & citron</span></div></div>
@@ -505,7 +534,7 @@ const VID={dusted:'53191346848107',golden:'53191346880875',ginger:'5319134661873
 let openT;const N=S.length, story=$('story'), stage=$('stage'), wipe=$('wipe'), sbg=$('sbg'), root=document.documentElement;
 const pad=n=>String(n).padStart(2,'0');
 $('bars').innerHTML=S.map(()=>'<i></i>').join('');
-$('lips').innerHTML=S.map(s=>`<i style="--m:${s.cm};--g:${s.cg}"></i>`).join('');
+$('lips').innerHTML=S.map((s,i)=>`<button type="button" style="--m:${s.cm};--g:${s.cg}" aria-pressed="${i===0}" aria-label="${s.m} et ${s.g}" title="${s.m} / ${s.g}" data-i="${i}"></button>`).join('');
 const preload=S.map(s=>{const i=new Image();i.src='img/cut_'+s.k+'.webp';return i});
 function rnd(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
 function colors(el,s){el.style.setProperty('--b1',s.b1);el.style.setProperty('--b2',s.b2);if(el===sbg)stage.style.setProperty('--b1',s.b1)}
@@ -574,7 +603,17 @@ addEventListener('scroll',scene,{passive:true});addEventListener('resize',()=>pa
 const jump=d=>{const i=Math.max(0,Math.min(N-1,cur+d)),span=story.offsetHeight-innerHeight;scrollTo({top:story.offsetTop+span*(i+.5)/N,behavior:'smooth'})};
 $('sp').onclick=()=>jump(-1);$('sn').onclick=()=>jump(1);
 const st=$('statement');new IntersectionObserver(([e])=>{if(e.isIntersecting)st.classList.add('in')},{threshold:.3}).observe(st);
-$('lips').querySelectorAll('i').forEach((l,k)=>l.style.transitionDelay=(k*60)+'ms');
+$('lips').querySelectorAll('button').forEach((l,k)=>l.style.transitionDelay=(k*60)+'ms');
+function pick(i,anim){const s=S[i],pk=$('pick');pk.style.setProperty('--c',s.cm);
+ ['pkT','pkM','pkG'].forEach(id=>{const im=$(id),n=im.cloneNode();im.replaceWith(n)});
+ $('pkT').src='img/cut_'+s.k+'.webp';$('pkT').alt='Le tube '+s.m+' et '+s.g;
+ $('pkM').src='img/lm_'+s.k+'.webp';$('pkM').alt='Lèvres en '+s.m+', fini mat';$('pkMn').textContent=s.m+' · '+s.mc;
+ $('pkG').src='img/lg_'+s.k+'.webp';$('pkG').alt='Lèvres en '+s.g+', fini gloss';$('pkGn').textContent=s.g+' · '+s.gc;
+ $('pkN').textContent=`DUO ${pad(i+1)} / ${N}`;$('pkTi').textContent=s.m+' & '+s.g;$('pkD').textContent=s.d;
+ Object.assign($('pkAdd').dataset,{add:VID[s.k],name:'Gloss 2 en 1 · '+s.m,variant:'Mat '+s.m+' · Gloss '+s.g,price:1999,img:'img/tube_'+s.k+'.webp'});$('pkL').href='produit.html?duo='+s.k;
+ $('lips').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));}
+$('lips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick(+b.dataset.i);b.style.transitionDelay='0ms'});
+pick(0);
 }
 </script>
 <script src="cart.js?v=2"></script>

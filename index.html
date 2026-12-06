@@ -476,7 +476,7 @@ function fill(i){
  $('w1').textContent=s.w[0];$('w2').textContent=s.w[1];
  const G=GEO[s.k],tb=$('tb'),pr=$('prod');tb.querySelectorAll('img').forEach(im=>im.src='img/cut_'+s.k+'.webp');$('tube').alt='Gloss 2 en 1 '+s.m+' et '+s.g;
  pr.style.aspectRatio=G[2]+'/'+G[3];tb.style.setProperty('--ya',G[0]+'%');tb.style.setProperty('--yb',G[1]+'%');tb.style.setProperty('--cm',s.cm);tb.style.setProperty('--cg',s.cg);
- clearTimeout(openT);openT=setTimeout(()=>{stage.classList.add('open');openT=setTimeout(()=>typeof LQ!=='undefined'&&LQ.splash(s),950)},1100);
+ clearTimeout(openT);openT=setTimeout(()=>{stage.classList.add('open');openT=setTimeout(()=>typeof LQ!=='undefined'&&LQ.splash(s),160)},1100);
  $('eyb').textContent=`DUO ${pad(i+1)} / ${N} · ${s.m.toUpperCase()}`;
  $('stit').innerHTML=s.t;
  $('sdesc').innerHTML=`<b>${s.m} & ${s.g}.</b> ${s.d}`;
@@ -494,29 +494,36 @@ const LQ=(()=>{
  const cv=$('liq'),ctx=cv.getContext('2d'),fb=document.createElement('canvas'),fx=fb.getContext('2d',{willReadFrequently:true}),ob=document.createElement('canvas'),ox=ob.getContext('2d');
  let P=[],W=0,H=0,K=.5,bw=0,bh=0,run=false,last=0,cols=[[0,0,0],[0,0,0]];
  const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
- function size(){const r=stage.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;K=W<860?.5:.42;bw=Math.ceil(W*K);bh=Math.ceil(H*K);fb.width=ob.width=bw;fb.height=ob.height=bh}
+ function size(){const r=stage.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;K=W<860?.55:.48;bw=Math.ceil(W*K);bh=Math.ceil(H*K);fb.width=ob.width=bw;fb.height=ob.height=bh}
  size();addEventListener('resize',size);
  const hex=h=>{const n=parseInt(h.slice(1),16);return[n>>16,n>>8&255,n&255]};
  function emit(x,y,c,dir,n,spread,smin,smax,rmin,rmax){for(let i=0;i<n;i++){const a=dir+(Math.random()-.5)*spread,sp=smin+Math.random()*(smax-smin);P.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:rmin+Math.random()*(rmax-rmin),c,l:1,dl:.32+Math.random()*.35,d:Math.random()*.12})}}
+ let E=null;
+ function tips(){const sr=stage.getBoundingClientRect(),t=document.querySelector('.wt b').getBoundingClientRect(),b=document.querySelector('.wb b').getBoundingClientRect();
+  return[t.left+t.width/2-sr.left,t.top+t.height*.2-sr.top,b.left+b.width/2-sr.left,b.bottom-b.height*.2-sr.top]}
  function splash(s){
   if(rm)return; size(); cols=[hex(s.cm),hex(s.cg)];
-  const sr=stage.getBoundingClientRect(),t=document.querySelector('.wt b').getBoundingClientRect(),b=document.querySelector('.wb b').getBoundingClientRect();
-  const tx=t.left+t.width/2-sr.left,ty=t.top+t.height*.35-sr.top,bx=b.left+b.width/2-sr.left,by=b.top+b.height*.7-sr.top;
-  const m=W<860?.6:1;
-  let k=0;const burst=()=>{
-   emit(tx,ty,0,-Math.PI/2,Math.round(5*m+1),2.2,220*m,620*m,7*m,15*m);
-   emit(bx,by,1,Math.PI/2,Math.round(6*m+1),2.4,160*m,560*m,8*m,16*m);
-   if(++k<5)setTimeout(burst,60)};
-  burst();
-  P.push({x:tx,y:ty,vx:0,vy:-40,r:22*m,c:0,l:1,dl:.55,d:0},{x:bx,y:by,vx:0,vy:60,r:26*m,c:1,l:1,dl:.45,d:0});
+  const m=W<860?.62:1; E={t:0,m,prev:tips()};
   if(!run){run=true;last=performance.now();requestAnimationFrame(loop)}
  }
+ function stream(dt){
+  if(!E)return; E.t+=dt; const m=E.m,[tx,ty,bx,by]=tips(),[px,py,qx,qy]=E.prev;E.prev=[tx,ty,bx,by];
+  const vtx=(tx-px)/dt*.35,vty=(ty-py)/dt*.35,vbx=(bx-qx)/dt*.35,vby=(by-qy)/dt*.35;
+  const k=E.t<.35?1:E.t<1.1?.55:0, n=Math.round(3*k*(m<1?.8:1));
+  for(let i=0;i<n;i++){
+   const a=-Math.PI/2+(Math.random()-.5)*(E.t<.35?2.6:1.5),sp=(E.t<.35?380:220)+Math.random()*420;
+   P.push({x:tx+(Math.random()-.5)*8,y:ty,vx:Math.cos(a)*sp*m+vtx,vy:Math.sin(a)*sp*m+vty,r:(7+Math.random()*12)*m,c:0,l:1,dl:.42+Math.random()*.3,d:0});
+   const b2=Math.PI/2+(Math.random()-.5)*(E.t<.35?2.8:1.6),sp2=(E.t<.35?320:160)+Math.random()*400;
+   P.push({x:bx+(Math.random()-.5)*8,y:by,vx:Math.cos(b2)*sp2*m+vbx,vy:Math.sin(b2)*sp2*m+vby,r:(8+Math.random()*13)*m,c:1,l:1,dl:.38+Math.random()*.3,d:0});
+  }
+  if(E.t>1.15)E=null;
+ }
  function loop(now){
-  const dt=Math.min(.033,(now-last)/1000);last=now;
+  const dt=Math.max(.001,Math.min(.033,(now-last)/1000));last=now;stream(dt);
   for(const p of P){if(p.d>0){p.d-=dt;continue}p.vy+=1250*dt;p.vx*=1-1.4*dt;p.vy*=1-.6*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=p.dl*dt}
   P=P.filter(p=>p.l>0&&p.y<H+80&&p.x>-80&&p.x<W+80);
   draw();
-  if(P.length)requestAnimationFrame(loop);else{run=false;ctx.clearRect(0,0,cv.width,cv.height)}
+  if(P.length||E)requestAnimationFrame(loop);else{run=false;ctx.clearRect(0,0,cv.width,cv.height)}
  }
  function draw(){
   fx.globalCompositeOperation='source-over';fx.fillStyle='#000';fx.fillRect(0,0,bw,bh);fx.globalCompositeOperation='lighter';
@@ -531,15 +538,17 @@ const LQ=(()=>{
    const ch=c?1:0,fxp=src[i+4+ch],fxm=src[i-4+ch],fyp=src[i+bw*4+ch],fym=src[i-bw*4+ch];
    let nx=-(fxp-fxm)/5.5,ny=-(fyp-fym)/5.5,nz=1;const nl=Math.hypot(nx,ny,nz);nx/=nl;ny/=nl;nz/=nl;
    const dif=Math.max(0,nx*Lx+ny*Ly+nz*Lz),nh=Math.max(0,(nx*Hx+ny*Hy+nz*Hz)/hl);
-   const spec=c?Math.pow(nh,90)*1.7+Math.pow(nh,10)*.22:Math.pow(nh,16)*.3;
-   const rim=Math.min(1,(f-TH+7)/26),base=cols[c],sh=(c?.5:.42)+(c?.62:.7)*dif-(1-rim)*.18;
-   const alpha=Math.min(c?.93:1,(f-TH+7)/13);
-   o[i]=Math.min(255,base[0]*sh+spec*255);o[i+1]=Math.min(255,base[1]*sh+spec*255);o[i+2]=Math.min(255,base[2]*sh+spec*255);o[i+3]=alpha*255}
+   const spec=Math.pow(nh,c?110:70)*(c?1.8:1.3)+Math.pow(nh,9)*(c?.2:.14);
+   const thin=Math.min(1,(f-TH+7)/26),edge=1-nz,base=cols[c];
+   const sh=.48+.6*dif+edge*.25-(1-thin)*.1;
+   const caus=Math.max(0,-(nx*Lx+ny*Ly))*Math.pow(nz,3)*(c?.55:.3);
+   const alpha=Math.min(1,(f-TH+7)/12)*(c?(.62+.38*edge+.25*(1-thin)):(.86+.14*edge));
+const sp=spec*255,ca=caus*255;o[i]=Math.min(255,base[0]*sh+sp+ca*.9);o[i+1]=Math.min(255,base[1]*sh+sp+ca*.75);o[i+2]=Math.min(255,base[2]*sh+sp+ca*.7);o[i+3]=Math.min(255,(alpha+spec*.6)*255)}
   ox.putImageData(out,0,0);
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
-  ctx.filter='drop-shadow(0 14px 14px rgba(0,0,0,.22))';ctx.drawImage(ob,0,0,cv.width,cv.height);ctx.filter='none';
+  ctx.filter='blur('+(1.1*(devicePixelRatio||1)).toFixed(1)+'px) drop-shadow(0 14px 14px rgba(0,0,0,.22))';ctx.drawImage(ob,0,0,cv.width,cv.height);ctx.filter='none';
  }
- return {splash,clear(){P=[]}};
+ return {splash,clear(){P=[];E=null}};
 })();
 let cur=0,busy=false,want=0;
 colors(sbg,S[0]);fill(0);

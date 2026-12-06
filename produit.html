@@ -51,7 +51,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 <header><div class="wrap hd">
   <a class="logo" href="index.html" aria-label="CUTE BEAUTY, accueil"><b>CUTE</b><span>BEAUTY</span></a>
   <nav aria-label="Navigation"><a href="index.html">La marque</a><a href="#teintes">Teintes</a><a href="#finis">Mat ou gloss</a><a href="#actifs">Formule</a><a href="#avis">Avis</a><a href="#faq">FAQ</a></nav>
-  <a class="cart" href="https://cutebeauty.fr/cart" aria-label="Voir le panier"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a>
+  <button class="cb-cart" type="button" data-cart-open aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cb-n">0</span></button>
 </div></header>
 <div class="trust" aria-label="Nos engagements"><ul id="trust"></ul></div>
 
@@ -154,7 +154,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
     <a class="btn" id="buy" href="#">Ajouter au panier · <span id="buyp">19,99 €</span></a>
     <div class="pay" aria-label="Moyens de paiement"><span>CB</span><span>VISA</span><span>Mastercard</span><span>PayPal</span><span>Apple Pay</span><span>Google Pay</span><span>Klarna</span><span>Shop Pay</span></div>
     <div class="guar"><div><b>3–5 jours</b>livraison France</div><div><b>14 jours</b>pour changer d'avis*</div><div><b>Paiement</b>100 % sécurisé</div></div>
-    <p class="note">* Remboursement sous 14 jours si le produit n'a pas été ouvert. Le trio se compose sur la boutique, teintes au choix.</p>
+    <p class="note">* Remboursement sous 14 jours si le produit n'a pas été ouvert. Le trio se compose sur la boutique cutebeauty.fr, où la remise est appliquée.</p>
   </div>
 </section>
 
@@ -355,8 +355,11 @@ function price(){
  $('was').hidden=$('save').hidden=one;if(!one){$('was').textContent='59,97 €';$('save').textContent='−30 %'}
  $('unit').textContent=one?'Avec le trio des fêtes : 13,93 € le gloss.':'Soit 13,93 € le gloss au lieu de 19,99 €.';
  $('stn').textContent=one?cur.m+' & '+cur.g:'Trio des fêtes · 3 gloss';
- const href=one?SHOP+'/cart/'+cur.v+':1':PRODUCT;
- $('buy').href=$('stb').href=href;}
+ [$('buy'),$('stb')].forEach(b=>{
+  if(one){b.href='#';Object.assign(b.dataset,{add:cur.v,name:'Gloss 2 en 1 · '+cur.m,variant:'Mat '+cur.m+' · Gloss '+cur.g,price:1999,img:'img/tube_'+cur.k+'.webp'});b.removeAttribute('target')}
+  else{b.href=PRODUCT;delete b.dataset.add}
+ });
+ $('buy').firstChild.textContent=one?'Ajouter au panier · ':'Composer mon trio · ';$('stb').firstChild.textContent=one?'Ajouter · ':'Mon trio · ';}
 document.querySelectorAll('input[name=pack]').forEach(r=>r.addEventListener('change',()=>{pack=r.value;price()}));
 
 /* comparateur mat / gloss */
@@ -403,5 +406,6 @@ const st=$('sticky');new IntersectionObserver(([e])=>st.classList.toggle('on',!e
 drawGal();paint(false);
 }
 </script>
+<script src="cart.js"></script>
 </body>
 </html>

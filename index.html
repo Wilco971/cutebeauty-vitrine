@@ -475,7 +475,7 @@ function fill(i){
  $('w1').textContent=s.w[0];$('w2').textContent=s.w[1];
  const G=GEO[s.k],tb=$('tb'),pr=$('prod');tb.querySelectorAll('img').forEach(im=>im.src='img/cut_'+s.k+'.webp');$('tube').alt='Gloss 2 en 1 '+s.m+' et '+s.g;
  pr.style.aspectRatio=G[2]+'/'+G[3];tb.style.setProperty('--ya',G[0]+'%');tb.style.setProperty('--yb',G[1]+'%');tb.style.setProperty('--cm',s.cm);tb.style.setProperty('--cg',s.cg);
- clearTimeout(openT);openT=setTimeout(()=>{stage.classList.add('open');void 0},1100);
+ clearTimeout(openT);
  $('eyb').textContent=`DUO ${pad(i+1)} / ${N} · ${s.m.toUpperCase()}`;
  $('stit').innerHTML=s.t;
  $('sdesc').innerHTML=`<b>${s.m} & ${s.g}.</b> ${s.d}`;

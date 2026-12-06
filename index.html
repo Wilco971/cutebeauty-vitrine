@@ -87,12 +87,33 @@ header.on{background:#fbf7f4ee;backdrop-filter:blur(10px);color:var(--ink);box-s
 .pt>i{display:block;animation:fl var(--d,6s) ease-in-out var(--dl,0s) infinite alternate}
 @keyframes fl{to{transform:translate(var(--fx,8px),var(--fy,-16px)) rotate(var(--fr,14deg))}}
 .drop{border-radius:58% 42% 55% 45%/52% 48% 52% 48%}
-.prod{position:absolute;left:50%;top:50%;z-index:1;height:min(78svh,720px);aspect-ratio:224/1262;translate:-50% -50%;transition:transform 1.1s cubic-bezier(.3,1.35,.4,1),opacity .4s}
+.prod{position:absolute;left:50%;top:50%;z-index:1;height:min(74svh,700px);aspect-ratio:224/1262;translate:-50% -50%;transition:transform 1.1s cubic-bezier(.3,1.35,.4,1),opacity .4s}
 .prod>div{width:100%;height:100%;animation:bob 5s ease-in-out infinite alternate}
 @keyframes bob{from{transform:translateY(-8px) rotate(var(--rot,8deg))}to{transform:translateY(10px) rotate(calc(var(--rot,8deg) - 2deg))}}
 .prod img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 40px 40px #0005) drop-shadow(0 8px 10px #0003)}
 .stage.out .prod{transform:translateY(-90svh) rotate(-30deg);opacity:0;transition:transform .55s cubic-bezier(.6,0,.8,.4),opacity .5s}
 .stage.pre .prod{transform:translateY(90svh) rotate(25deg);transition:none}
+
+.tb{position:relative;width:100%;height:100%;filter:drop-shadow(0 40px 40px #0005) drop-shadow(0 8px 10px #0003);transition:scale 1s cubic-bezier(.5,0,.2,1)}
+.prod img{filter:none}
+.pc{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;transition:transform 1.05s cubic-bezier(.6,0,.15,1)}
+.ct{clip-path:inset(0 0 calc(100% - var(--ya)) 0)}
+.cm{clip-path:inset(var(--ya) 0 calc(100% - var(--yb)) 0)}
+.cb{clip-path:inset(var(--yb) 0 0 0)}
+.wd{position:absolute;left:50%;width:70%;height:25%;translate:-50% 0;opacity:0;transform:scaleY(.2);transition:transform .9s cubic-bezier(.5,0,.2,1),opacity .4s}
+.wt{bottom:calc(100% - var(--ya) - 1%);transform-origin:50% 100%}
+.wb{top:calc(var(--yb) - 1%);transform-origin:50% 0}
+.wd i{position:absolute;left:50%;width:15%;translate:-50% 0;background:linear-gradient(90deg,#8d8f96,#fff 40%,#c9ccd2 60%,#7c7e85);border-radius:3px}
+.wt i{bottom:0;height:72%}.wb i{top:0;height:72%}.wd::before{content:"";position:absolute;left:50%;translate:-50% 0;width:62%;height:9%;background:linear-gradient(90deg,#a7a9b0,#fff 45%,#cfd2d8 60%,#8b8d94);border-radius:3px}.wt::before{bottom:0}.wb::before{top:0}
+.wd b{position:absolute;left:50%;width:54%;height:36%;translate:-50% 0;box-shadow:inset -4px -6px 10px #0003,inset 3px 4px 8px #fff5}
+.wt b{top:0;border-radius:55% 45% 30% 30%/70% 70% 30% 30%;background:radial-gradient(circle at 35% 28%,color-mix(in srgb,var(--cm) 70%,#fff),var(--cm) 50%,color-mix(in srgb,var(--cm) 70%,#000));transform:rotate(-8deg)}
+.wb b{bottom:0;border-radius:30% 30% 55% 45%/30% 30% 70% 70%;background:radial-gradient(circle at 32% 70%,#fff 0 6%,color-mix(in srgb,var(--cg) 60%,#fff) 14%,var(--cg) 48%,color-mix(in srgb,var(--cg) 65%,#000));transform:rotate(8deg)}
+.wb b::after{content:"";position:absolute;left:45%;bottom:-38%;width:22%;height:44%;border-radius:50% 50% 50% 50%/30% 30% 70% 70%;background:radial-gradient(circle at 35% 40%,#fff9,var(--cg) 40%,color-mix(in srgb,var(--cg) 70%,#000));transform:scaleY(0);transform-origin:top;transition:transform 1.4s cubic-bezier(.4,0,.2,1) .9s}
+.stage.open .tb{scale:.74}
+.stage.open .ct{transform:translateY(-28%) rotate(-6deg)}
+.stage.open .cb{transform:translateY(28%) rotate(5deg)}
+.stage.open .wd{opacity:1;transform:none;transition-delay:.15s}
+.stage.open .wb b::after{transform:scaleY(1)}
 .rib{position:absolute;left:50%;top:50%;width:min(46vw,420px);aspect-ratio:1;translate:-50% -46%;pointer-events:none}
 .rib.b{z-index:0}.rib.f{z-index:2}
 .rib path{fill:none;stroke-width:13;stroke-linecap:round;stroke-dasharray:1200;stroke-dashoffset:0;transition:stroke-dashoffset 1.4s cubic-bezier(.3,.7,.2,1) .25s}
@@ -154,7 +175,7 @@ html.js .statement:not(.in) .lips i{transform:scale(0)}
   <div class="words" aria-hidden="true"><span class="w1" id="w1"></span><span class="w2" id="w2"></span></div>
   <div class="parts back" id="pb" aria-hidden="true"></div>
   <svg class="rib b" viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#7a5a22"/><stop offset=".5" stop-color="#e8c77a"/><stop offset="1" stop-color="#8a6527"/></linearGradient></defs><path d="M40 250C40 120 360 110 360 205" stroke="url(#gd)" opacity=".75"/></svg>
-  <div class="prod" id="prod"><div><img id="tube" alt=""></div></div>
+  <div class="prod" id="prod"><div><div class="tb" id="tb"><span class="wd wt"><i></i><b></b></span><span class="wd wb"><i></i><b></b></span><img class="pc cm" alt="" aria-hidden="true"><img class="pc ct" alt="" aria-hidden="true"><img class="pc cb" id="tube" alt=""></div></div></div>
   <svg class="rib f" viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="gf" x1="0" x2="1"><stop offset="0" stop-color="#9c7630"/><stop offset=".45" stop-color="#fbe6a8"/><stop offset=".7" stop-color="#d9ae5a"/><stop offset="1" stop-color="#8a6527"/></linearGradient></defs><path d="M360 205C360 300 40 330 40 250" stroke="url(#gf)"/></svg>
   <div class="parts front" id="pf" aria-hidden="true"></div>
   <div class="copy" id="copy">
@@ -417,7 +438,8 @@ const S=[
  {k:'dusted',m:'Bombay Brown',g:'Dusted Clay',mc:'YG24',gc:'CC06',b1:'#6b2c1b',b2:'#b2603f',ink:'#fff3ea',w:['BOMBAY','BROWN'],wc:'rgba(255,255,255,.16)',cm:'#a54f38',cg:'#c97a5c',t:'Épicée,<br>assumée.',d:'Un brun cannelle profond, au fini chaud, qui a du caractère.',c:['Brun','Épicé','Caractère']},
  {k:'holly',m:'Holly Berry',g:'Fiery Red',mc:'YG10',gc:'CC05',b1:'#7e1a2f',b2:'#c84d5d',ink:'#fff',w:['HOLLY','BERRY'],wc:'rgba(255,255,255,.2)',cm:'#b13143',cg:'#d84a50',t:'Rouge baie,<br>cœur tendre.',d:'Un rouge framboise, romantique et lumineux.',c:['Framboise','Romantique','Lumineux']},
  {k:'molten',m:'Molten Lava',g:'Bossa Nova',mc:'YG02',gc:'CC19',b1:'#4f080b',b2:'#a8191c',ink:'#fff',w:['MOLTEN','LAVA'],wc:'rgba(255,255,255,.14)',cm:'#c21e21',cg:'#b82326',t:'Le rouge<br>qui brûle.',d:'Un rouge intense, profond comme la braise.',c:['Rouge profond','Intense','Glamour']}];
-const N=S.length, story=$('story'), stage=$('stage'), wipe=$('wipe'), sbg=$('sbg'), root=document.documentElement;
+const GEO={"golden": [33.91, 63.87, 224, 1262], "ginger": [32.66, 62.39, 194, 1090], "peach": [32.47, 62.37, 210, 1164], "dusted": [32.59, 62.46, 210, 1172], "rosewood": [34.39, 65.61, 236, 1204], "fushia": [35.24, 64.76, 238, 1294], "holly": [32.58, 62.39, 204, 1154], "poinsettia": [32.69, 62.39, 202, 1138], "molten": [32.5, 62.32, 198, 1120], "tomato": [32.58, 62.37, 204, 1148]};
+let openT;const N=S.length, story=$('story'), stage=$('stage'), wipe=$('wipe'), sbg=$('sbg'), root=document.documentElement;
 const pad=n=>String(n).padStart(2,'0');
 $('bars').innerHTML=S.map(()=>'<i></i>').join('');
 $('lips').innerHTML=S.map(s=>`<i style="--m:${s.cm};--g:${s.cg}"></i>`).join('');
@@ -450,7 +472,9 @@ function fill(i){
  const s=S[i];
  stage.style.setProperty('--sink',s.ink);stage.style.setProperty('--sword',s.wc);root.style.setProperty('--hink',s.ink);
  $('w1').textContent=s.w[0];$('w2').textContent=s.w[1];
- $('tube').src='img/cut_'+s.k+'.webp';$('tube').alt='Gloss 2 en 1 '+s.m+' et '+s.g;
+ const G=GEO[s.k],tb=$('tb'),pr=$('prod');tb.querySelectorAll('img').forEach(im=>im.src='img/cut_'+s.k+'.webp');$('tube').alt='Gloss 2 en 1 '+s.m+' et '+s.g;
+ pr.style.aspectRatio=G[2]+'/'+G[3];tb.style.setProperty('--ya',G[0]+'%');tb.style.setProperty('--yb',G[1]+'%');tb.style.setProperty('--cm',s.cm);tb.style.setProperty('--cg',s.cg);
+ clearTimeout(openT);openT=setTimeout(()=>stage.classList.add('open'),1100);
  $('eyb').textContent=`DUO ${pad(i+1)} / ${N} · ${s.m.toUpperCase()}`;
  $('stit').innerHTML=s.t;
  $('sdesc').innerHTML=`<b>${s.m} & ${s.g}.</b> ${s.d}`;
@@ -467,7 +491,7 @@ colors(sbg,S[0]);fill(0);
 function go(i){
  if(busy||i===cur)return; busy=true; const s=S[i];
  colors(wipe,s); $('drip').setAttribute('fill',s.b1); wipe.style.background=`linear-gradient(${s.b2},${s.b1})`;
- stage.classList.add('out'); scatter(); wipe.classList.add('go');
+ clearTimeout(openT);stage.classList.remove('open'); stage.classList.add('out'); scatter(); wipe.classList.add('go');
  setTimeout(()=>{stage.classList.remove('out');stage.classList.add('pre');fill(i);cur=i;
   requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.remove('pre')))},560);
  setTimeout(()=>{colors(sbg,s);wipe.classList.remove('go');wipe.style.transition='none';wipe.style.transform='translateY(-118%)';

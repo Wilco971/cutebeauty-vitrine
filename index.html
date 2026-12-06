@@ -193,6 +193,14 @@ html.js .statement:not(.in) .lips i{transform:scale(0)}
 .hcopy .btn.ghost{color:#2a1517}
 .hscroll{position:absolute;left:max(5vw,18px);top:50%;bottom:28px;z-index:3;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.2em;color:#2a1517;display:flex;align-items:center;gap:12px;writing-mode:vertical-rl;animation:up 1s 2.5s both}
 .hscroll i{width:1px;height:54px;background:linear-gradient(#2a1517,#2a151700);animation:drop 2s infinite}
+@media(min-width:861px){
+ .hpic{left:0;right:0;bottom:auto;width:100%;height:auto;top:max(calc(42svh - 30vw*1451/1084),calc(100svh - 100vw*1451/1084));-webkit-mask-image:none;mask-image:none}
+ .hero::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(#1a0508a6,#1a050800 22%,#1a050800 58%,#1a0508b3);pointer-events:none}
+ header#hd.lite{color:#fff}header#hd.lite .logo span{color:#f0d29a}
+ .hcopy p.l{display:none}
+ .hcopy{color:#fff}.hcopy .kick{color:#ffe2a8}.hcopy p.l{color:#fff3e8;text-shadow:0 1px 12px #0006}.hcopy .btn.ghost{color:#fff}
+ .hscroll{left:auto;top:auto;right:max(4vw,18px);bottom:34px;color:#fff}.hscroll i{background:linear-gradient(#fff,#fff0)}
+}
 header.lite{color:#2a1517}header.lite .logo span{color:#a87b2e}
 @media(max-width:860px){
  .hpic{right:auto;left:0;bottom:auto;height:auto;width:max(100%,calc(100svh*1084/1451));-webkit-mask-image:none;mask-image:none}

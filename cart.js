@@ -35,13 +35,14 @@ const css=`
 .cbd-pay{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}.cbd-pay span{border:1px solid #ead9d2;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;color:#76605d}
 .cbd-toast{position:fixed;left:50%;bottom:24px;z-index:95;translate:-50% 220%;background:#2a1517;color:#fff;border-radius:999px;padding:12px 20px;font:600 15px "DM Sans",sans-serif;display:flex;gap:10px;align-items:center;transition:translate .4s cubic-bezier(.3,1.3,.4,1);box-shadow:0 10px 30px -10px #0008;white-space:nowrap}
 .cbd-toast.on{translate:-50% 0}
-.cb-cart{position:relative;display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#2a1517;cursor:pointer;flex:none;box-shadow:0 4px 14px -6px #0005}
-.cb-cart svg{width:21px;height:21px}
-.cb-cart .cb-n{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#7a0f1c;color:#fff;font:700 11px/20px "DM Sans",sans-serif;text-align:center;padding:0 5px;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.5,.4,1)}
-.cb-cart .cb-n.on{transform:scale(1)}.cb-cart.bump{animation:cbBump .5s}
+.cb-cart{position:relative;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 16px 0 13px;border-radius:999px;font:700 15px 'DM Sans',sans-serif;border:0;background:#fff;color:#2a1517;cursor:pointer;flex:none;box-shadow:0 4px 14px -6px #0005}
+.cb-cart svg{width:22px;height:22px;flex:none}@media(max-width:420px){.cb-cart .cb-l{display:none}.cb-cart{padding:0 12px}}
+.cb-cart .cb-n{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#7a0f1c;color:#fff;font:700 11px/20px "DM Sans",sans-serif;text-align:center;padding:0 5px;transition:transform .3s cubic-bezier(.3,1.5,.4,1)}
+.cb-cart .cb-n:not(.on){background:#2a1517}.cb-cart.bump{animation:cbBump .5s}
 @keyframes cbBump{30%{transform:scale(1.18)}60%{transform:scale(.95)}}
 @media (prefers-reduced-motion:reduce){.cbd,.cbd-ov,.cbd-toast{transition:none}}
 `;
+document.querySelectorAll('.cb-cart').forEach(b=>{if(!b.querySelector('.cb-l')){const l=document.createElement('span');l.className='cb-l';l.textContent='Panier';b.querySelector('svg').after(l)}});
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
 const wrap=document.createElement('div');

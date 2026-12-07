@@ -29,6 +29,7 @@ h2{font-size:clamp(34px,5vw,58px)}h2 em,h1 em{font-style:italic;font-weight:500;
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;background:var(--wine);color:#fff;font-weight:700;text-decoration:none;transition:transform .2s,filter .2s}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.1)}.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 html.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}html.js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
@@ -158,7 +159,7 @@ header.on{background:#fbf7f4ee;backdrop-filter:blur(10px);color:var(--ink);box-s
 .sbrand{position:absolute;left:50%;bottom:86px;translate:-50% 0;z-index:5;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.3em;opacity:.7}
 @media(max-width:860px){
  .words span{font-size:clamp(84px,24vw,170px)}.words .w1{top:11vh}.words .w2{top:30vh}
- .prod{top:36%;height:min(46svh,420px)}.rib{top:36%;width:min(62vw,300px)}
+ .prod{top:31%;height:min(38svh,350px)}.rib{top:31%;width:min(56vw,270px)}
  .copy{top:auto;bottom:96px;translate:none;width:auto;right:max(4vw,18px)}
  .stit{font-size:clamp(34px,9vw,48px);margin-bottom:10px}.sdesc{font-size:14.5px;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
  .schips{display:none}.eyb{margin-bottom:8px}
@@ -247,7 +248,8 @@ html.js .statement:not(.in) .lips button{transform:scale(0)}
 header.lite{color:#2a1517}header.lite .logo span{color:#a87b2e}
 @media(max-width:860px){
  .hpic{right:auto;left:0;bottom:auto;height:auto;width:max(100%,calc(100svh*1084/1451));-webkit-mask-image:none;mask-image:none}
- .hero::after{content:"";position:absolute;inset:auto 0 0;height:46%;z-index:2;background:linear-gradient(#f1d2a800,#f3dcc0f2 55%)}
+ .hero::after{content:"";position:absolute;inset:auto 0 0;height:56%;z-index:2;background:linear-gradient(#f1d2a800,#f3dcc0e6 30%,#f3dcc0fa 55%)}
+ .hcopy .kick{color:#6e4210}
  .hcopy{max-width:none;right:18px;bottom:28px}.hcopy .kick{margin-bottom:8px}.hcopy p.l{margin-bottom:16px;font-size:15px}
  .hscroll{display:none}
 }
@@ -264,6 +266,7 @@ header.lite{color:#2a1517}header.lite .logo span{color:#a87b2e}
   <span class="tw" style="left:76%;top:33%;width:14px;height:14px;animation-delay:5.3s" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 0C11 7 13 9 20 10 13 11 11 13 10 20 9 13 7 11 0 10 7 9 9 7 10 0Z" fill="#fff"/></svg></span>
  </div></div>
  <div class="hcopy">
+  <h1 class="sr">CUTE BEAUTY · Deux finis. Un seul tube. Le gloss 2 en 1 mat et brillant</h1>
   <p class="kick">CUTE BEAUTY® · La collection lèvres</p>
   <p class="l">Un rouge mat d'un côté, un gloss de l'autre. Dix duos, du nude au rouge franc.</p>
   <div class="ctas"><a class="btn" href="produit.html">Acheter · 19,99 €</a><a class="btn ghost" href="#story">Voir les 10 duos</a></div>
@@ -334,7 +337,7 @@ header.lite{color:#2a1517}header.lite .logo span{color:#a87b2e}
     <div class="rv">
       <p class="kick">La marque</p>
       <h2>La beauté qui vous <em>ressemble.</em></h2>
-      <p class="lead">CUTE BEAUTY part d'une idée simple : une femme ne devrait pas avoir à choisir entre le velours d'un rouge mat et l'éclat d'un gloss. Nous avons donc réuni les deux dans un seul tube, avec une formule qui prend soin des lèvres.</p>
+      <p class="lead">CUTE BEAUTY part d'une idée simple : une femme ne devrait pas avoir à choisir entre le velours d'un rouge mat et l'éclat d'un gloss. Nous avons donc réuni les deux dans un seul tube, avec une formule qui prend soin des lèvres.</p>
       <p class="lead">Nos teintes se portent sur toutes les peaux, du nude doré au rouge des grands soirs. Nos égéries sont des femmes qui rient, qui dansent et qui s'aiment telles qu'elles sont.</p>
       <blockquote>« Mat le jour, brillant le soir. Et vous, toujours. »</blockquote>
       <div class="vals"><div><b>10</b><span>duos de teintes</span></div><div><b>100 %</b><span>formule vegan</span></div><div><b>0</b><span>test sur les animaux</span></div></div>
@@ -366,13 +369,13 @@ header.lite{color:#2a1517}header.lite .logo span{color:#a87b2e}
 <style>
 .film{background:radial-gradient(120% 90% at 50% 40%,#5a0c16,#2a060b);color:#fff;overflow:hidden}
 .film .sh{margin-bottom:clamp(24px,4vw,40px)}.film .kick{color:#e2c07a}.film h2 em{color:#f3c9a6}.film .lead{color:#f0dcd5}
-.film .frame{position:relative;max-width:980px;margin:0 auto;border-radius:28px;overflow:hidden;background:#1a0508;box-shadow:0 40px 80px -40px #000c,0 0 0 1px #ffffff1a}
-.film video{display:block;width:100%;height:auto;max-height:78svh;object-fit:contain;margin:0 auto}
+.film .frame{position:relative;max-width:980px;aspect-ratio:16/9;margin:0 auto;border-radius:28px;overflow:hidden;background:#1a0508;box-shadow:0 40px 80px -40px #000c,0 0 0 1px #ffffff1a}
+.film video{display:block;width:100%;height:100%;object-fit:contain}
 .film .ctas{display:flex;justify-content:center;margin-top:clamp(24px,4vw,36px)}.film .btn{background:#fff;color:var(--wine)}
 </style>
 <section class="film band" id="film" aria-labelledby="filmt">
   <div class="wrap">
-    <div class="sh rv"><div><p class="kick">Le film</p><h2 id="filmt">Quatre duos <em>en lumière.</em></h2></div><p class="lead" style="margin:0">Les reflets du verre, l'éclat de chaque teinte : le gloss 2 en 1 comme en boutique.</p></div>
+    <div class="sh rv"><div><p class="kick">Le film</p><h2 id="filmt">Quatre duos <em>en lumière.</em></h2></div><p class="lead" style="margin:0">Les reflets du verre, l'éclat de chaque teinte : le gloss 2 en 1 comme en boutique.</p></div>
     <div class="frame rv">
       <video src="https://d8j0ntlcm91z4.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/hf_20261207_185617_51206200-5d94-4e78-8505-f9b9e44f2eba.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Quatre gloss 2 en 1 CUTE BEAUTY, la caméra glisse lentement sur les flacons dans une lumière de studio"></video>
     </div>
@@ -395,7 +398,7 @@ header.lite{color:#2a1517}header.lite .logo span{color:#a87b2e}
     <img class="rv" src="img/v_matbrillant.webp" alt="Mat ou brillant : YG01 Tomato en mat et CC07 Red Alert en gloss, portés sur les lèvres" loading="lazy">
     <div class="rv">
       <p class="kick">Le concept</p>
-      <h2 id="mbt">Mat ou brillant ? <em>Les deux.</em></h2>
+      <h2 id="mbt">Mat ou brillant ? <em>Les deux.</em></h2>
       <p class="lead">Chaque tube réunit une teinte mate et sa teinte gloss. On change de fini selon l'heure, l'humeur ou la tenue, sans rien rajouter dans son sac.</p>
       <ul class="ways">
         <li><i style="background:#c21e21">1</i><span><b>Le mat seul</b>Couleur intense et velours, jusqu'à 6 heures de tenue.</span></li>
@@ -513,7 +516,7 @@ header.lite{color:#2a1517}header.lite .logo span{color:#a87b2e}
     <div><b>14 jours</b><p>Remboursement si le produit n'a pas été ouvert.</p></div>
   </div>
   <div class="final rv">
-    <div><h2>Trouvez <em>votre duo.</em></h2><p>Comparez les finis, choisissez votre teinte et profitez du trio des fêtes : 3 gloss pour 41,79 € au lieu de 59,97 €.</p><a class="btn" href="produit.html">Choisir mon gloss</a></div>
+    <div><h2>Trouvez <em>votre duo.</em></h2><p>Comparez les finis, choisissez votre teinte et profitez du trio des fêtes : 3 gloss pour 41,79 € au lieu de 59,97 €.</p><a class="btn" href="produit.html">Choisir mon gloss</a></div>
     <img src="img/v_rosewood.webp" alt="Le duo Rosewood et Smoked Paprika" loading="lazy">
   </div>
 </section>

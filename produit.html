@@ -236,14 +236,17 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 </section>
 
 <style>
-.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:24px}
-.rv article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.rhd{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.rhd .lnav button{border:1.5px solid var(--ink);color:var(--ink)}.rhd .lnav button:hover{background:var(--ink);color:#fff}
+.rv{display:flex;gap:14px;margin-top:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}.rv::-webkit-scrollbar{display:none}
+.rv article{flex:0 0 clamp(250px,calc((100% - 42px)/4),340px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
 .rv h3{font-size:17px;margin-bottom:8px}.rv p{margin:0;color:var(--mute);font-size:15px}
 .rv .q{font:600 44px/0.6 "Playfair Display",serif;color:var(--wine2);display:block;height:22px}
 .src{font-size:13px;color:var(--mute);margin-top:12px}
 </style>
 <section class="band wrap" id="avis">
-  <h2 class="h2">Pourquoi <span class="ser">elles l'adorent</span></h2>
+  <div class="rhd"><h2 class="h2">Pourquoi <span class="ser">elles l'adorent</span></h2>
+  <div class="lnav"><button type="button" id="rvp" aria-label="Avis précédents">‹</button><button type="button" id="rvn" aria-label="Avis suivants">›</button></div></div>
   <div class="rv" id="rv"></div>
   <p class="src">Témoignages publiés sur cutebeauty.fr.</p>
 </section>
@@ -450,5 +453,7 @@ drawGal();paint(false);
 }
 </script>
 <script src="cart.js?v=3"></script>
+<script>(()=>{const r=document.getElementById('rv');if(!r)return;const step=()=>{const a=r.querySelector('article');return a?a.offsetWidth+14:300};
+document.getElementById('rvp').onclick=()=>r.scrollBy({left:-step(),behavior:'smooth'});document.getElementById('rvn').onclick=()=>r.scrollBy({left:step(),behavior:'smooth'})})()</script>
 </body>
 </html>

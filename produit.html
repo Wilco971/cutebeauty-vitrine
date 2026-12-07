@@ -86,6 +86,10 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .ticks{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px;font-size:16px}
 .ticks li{display:flex;gap:10px;align-items:flex-start}.ticks li::before{content:"";flex:none;width:22px;height:22px;margin-top:1px;border-radius:6px;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12l4 4 10-10'/%3E%3C/svg%3E") center/15px no-repeat}
 .lbl{font-weight:700;font-size:16px;margin:0 0 10px;display:flex;justify-content:space-between;gap:10px}.lbl span{font-weight:400;color:var(--mute)}
+.fam{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.fam button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:500 14px "DM Sans",sans-serif;cursor:pointer;min-height:36px}
+.fam button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sw button[hidden]{display:none}
 .sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:12px;max-width:380px}
 .sw button{aspect-ratio:1;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0;background:linear-gradient(135deg,var(--m) 50%,var(--g) 50%);position:relative;min-height:44px}
 .sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
@@ -139,6 +143,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 
     <div id="teintes">
       <p class="lbl">Teinte : <span id="sname"></span></p>
+      <div class="fam" id="fam" role="group" aria-label="Filtrer les teintes par famille"><button type="button" aria-pressed="true" data-f="">Toutes</button><button type="button" aria-pressed="false" data-f="nude">Nudes</button><button type="button" aria-pressed="false" data-f="rose">Roses &amp; corail</button><button type="button" aria-pressed="false" data-f="baie">Baies &amp; bordeaux</button><button type="button" aria-pressed="false" data-f="rouge">Rouges</button></div>
       <div class="sw" id="sw" role="group" aria-label="Choisir un duo de teintes"></div>
       <div class="duo" aria-live="polite">
         <figure><img id="dm" alt=""><figcaption><b>Mat</b><span id="dmn"></span></figcaption></figure>
@@ -191,6 +196,21 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
         <li><span><b>Les deux superposés</b>Le mat en base, le gloss par-dessus : la couleur gagne en profondeur et en éclat.</span></li>
       </ol>
     </div>
+  </div>
+</section>
+
+<style>
+.pv{background:radial-gradient(120% 90% at 50% 40%,#5a0c16,#2a060b);color:#fff}
+.pv .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.pv .wrap{grid-template-columns:minmax(0,1fr)}}
+.pv .h2 .ser{color:#f3c9a6}.pv p{color:#f0dcd5;margin:14px 0 0}
+.pv .fr{border-radius:22px;overflow:hidden;background:#1a0508;aspect-ratio:16/9;box-shadow:0 30px 60px -30px #000c}
+.pv video{width:100%;height:100%;object-fit:contain;display:block}
+</style>
+<section class="pv band" id="video" aria-labelledby="pvt">
+  <div class="wrap">
+    <div><h2 class="h2" id="pvt">Le gloss <span class="ser">en mouvement</span></h2><p>Les reflets du verre et l'éclat de chaque teinte, comme si vous l'aviez en main.</p></div>
+    <div class="fr"><video src="https://d8j0ntlcm91z4.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/hf_20261207_185617_51206200-5d94-4e78-8505-f9b9e44f2eba.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Quatre gloss 2 en 1 CUTE BEAUTY filmés en lumière de studio"></video></div>
   </div>
 </section>
 
@@ -384,6 +404,11 @@ $('thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 
 /* teintes */
 $('sw').innerHTML=S.map((s,i)=>`<button type="button" style="--m:${s.cm};--g:${s.cg}" aria-pressed="${i===0}" aria-label="${s.m} mat et ${s.g} gloss" title="${s.m} / ${s.g}" data-k="${s.k}"></button>`).join('');
+const FAM={dusted:'nude',golden:'nude',ginger:'nude',peach:'rose',fushia:'rose',rosewood:'baie',holly:'baie',poinsettia:'rouge',molten:'rouge',tomato:'rouge'};
+$('fam').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;
+ document.querySelectorAll('#fam button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const vis=[...document.querySelectorAll('#sw button')].filter(x=>{const ok=!f||FAM[x.dataset.k]===f;x.hidden=!ok;return ok});
+ if(vis.length&&!vis.some(x=>x.getAttribute('aria-pressed')==='true'))vis[0].click()});
 $('sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=S.find(s=>s.k===b.dataset.k);document.querySelectorAll('#sw button').forEach(x=>x.setAttribute('aria-pressed',x===b));paint(true)});
 function paint(swap){
  $('sname').textContent=cur.m+' ('+cur.mc+') & '+cur.g+' ('+cur.gc+')';

@@ -702,7 +702,7 @@ function scene(){
 addEventListener('scroll',scene,{passive:true});addEventListener('resize',()=>particles(S[cur],cur));scene();
 /* Les duos défilent seuls ou avec les flèches : la page continue de descendre normalement. */
 const jump=d=>{want=(cur+d+N)%N;go(want)};let auto;
-const play=()=>{clearInterval(auto);if(!rm2)auto=setInterval(()=>{if(!document.hidden&&stage.getBoundingClientRect().bottom>0&&stage.getBoundingClientRect().top<innerHeight)jump(1)},8000)};
+const play=()=>{clearInterval(auto);if(!rm2)auto=setInterval(()=>{if(!document.hidden&&stage.getBoundingClientRect().bottom>0&&stage.getBoundingClientRect().top<innerHeight)jump(1)},12000)};
 $('sp').onclick=()=>{jump(-1);play()};$('sn').onclick=()=>{jump(1);play()};
 let tx=null;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
 stage.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50){jump(dx<0?1:-1);play()}},{passive:true});

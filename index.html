@@ -201,6 +201,14 @@ html.js .statement:not(.in) .lips button{transform:scale(0)}
 .pk-lip img{width:100%;height:100%;object-fit:cover;animation:pkFade .6s ease}
 .pk-lip figcaption{position:absolute;left:10px;bottom:10px;background:#fffffff2;border-radius:10px;padding:5px 10px;font-size:13px;line-height:1.3;color:#2a1517}.pk-lip figcaption b{display:block;font-size:14px}
 .pk-info{padding:6px 10px}
+.pk-sw{display:none}
+@media(max-width:900px){
+ .pk-sw{grid-column:1/-1;display:flex;align-items:center;gap:6px;margin:0 0 2px}
+ .pk-sw .row{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:6px 4px;flex:1}.pk-sw .row::-webkit-scrollbar{display:none}
+ .pk-sw .row button{flex:none;width:40px;height:40px;border-radius:50%;border:3px solid #fff;padding:0;cursor:pointer;scroll-snap-align:center;background:linear-gradient(135deg,var(--m) 50%,var(--g) 50%);box-shadow:0 0 0 1px #eadfd8}
+ .pk-sw .row button[aria-pressed=true]{box-shadow:0 0 0 2px #2a1517}
+ .pk-sw .ar{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid #2a1517;background:#fff;color:#2a1517;font-size:18px;cursor:pointer}
+}
 .pk-skin{grid-column:1/-1;margin:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:center;border-top:1px solid #eadfd8;padding-top:16px}
 .pk-skin img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px;background:#f3e9df;display:block;animation:pkFade .6s ease}
 .pk-skin figcaption{font-size:15px;color:var(--mute);line-height:1.45}.pk-skin figcaption b{display:block;font:600 clamp(22px,2.2vw,28px)/1.15 "Playfair Display",serif;color:#2a1517;margin-bottom:6px}.pk-skin small{display:block;margin-top:10px;font-size:12px;opacity:.8}
@@ -313,11 +321,12 @@ header.lite{color:#2a1517}header.lite .logo span{color:#a87b2e}
  <div class="lips" id="lips" role="group" aria-label="Choisir un duo de teintes"></div>
  <h2><span>Un</span> <span>tube.</span><br><span>Deux</span> <span><em>humeurs.</em></span></h2>
  <p>Dix duos pensés pour toutes les carnations, du nude doré au rouge des grands soirs. Touchez une couleur pour la découvrir.</p>
- <div class="pick" id="pick" aria-live="polite">
+ <div class="pick" id="pick">
+  <div class="pk-sw"><button type="button" class="ar" id="pkPrev" aria-label="Teinte précédente">←</button><div class="row" id="pkRow" role="group" aria-label="Changer de teinte"></div><button type="button" class="ar" id="pkNext" aria-label="Teinte suivante">→</button></div>
   <div class="pk-tube"><img id="pkT" alt=""></div>
   <figure class="pk-lip"><img id="pkM" alt=""><figcaption><b>Mat</b><span id="pkMn"></span></figcaption></figure>
   <figure class="pk-lip"><img id="pkG" alt=""><figcaption><b>Gloss</b><span id="pkGn"></span></figcaption></figure>
-  <div class="pk-info"><p class="pk-n" id="pkN"></p><h3 id="pkTi"></h3><p class="pk-d" id="pkD"></p><p class="pk-p">19,99 €</p>
+  <div class="pk-info" aria-live="polite"><p class="pk-n" id="pkN"></p><h3 id="pkTi"></h3><p class="pk-d" id="pkD"></p><p class="pk-p">19,99 €</p>
    <button class="btn pk-add" id="pkAdd" type="button">Ajouter au panier</button><a class="pk-l" id="pkL" href="produit.html">Voir le détail</a></div>
   <figure class="pk-skin"><img id="pkS" alt="" loading="lazy" width="960" height="720"><figcaption><b>Sur toutes les carnations</b>Le même duo sur peau claire, mate et foncée : le mat en haut, le gloss en bas.<small>Visuel généré par IA, rendu indicatif.</small></figcaption></figure>
  </div>
@@ -619,6 +628,7 @@ const VID={dusted:'53191346848107',golden:'53191346880875',ginger:'5319134661873
 let openT;const N=S.length, story=$('story'), stage=$('stage'), wipe=$('wipe'), sbg=$('sbg'), root=document.documentElement;
 const pad=n=>String(n).padStart(2,'0');
 $('bars').innerHTML=S.map(()=>'<i></i>').join('');
+$('pkRow').innerHTML=S.map((s,i)=>`<button type="button" style="--m:${s.cm};--g:${s.cg}" aria-pressed="${i===0}" aria-label="${s.m} et ${s.g}" data-i="${i}"></button>`).join('');
 $('lips').innerHTML=S.map((s,i)=>`<button type="button" style="--m:${s.cm};--g:${s.cg}" aria-pressed="${i===0}" aria-label="${s.m} et ${s.g}" title="${s.m} / ${s.g}" data-i="${i}"></button>`).join('');
 const preload=S.map(s=>{const i=new Image();i.src='img/cut_'+s.k+'.webp';return i});
 function rnd(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
@@ -710,6 +720,7 @@ play();
 const st=$('statement');new IntersectionObserver(([e])=>{if(e.isIntersecting)st.classList.add('in')},{threshold:.12}).observe(st);
 $('lips').querySelectorAll('button').forEach((l,k)=>l.style.transitionDelay=(k*60)+'ms');
 const SK={dusted:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/857bdd3c-2401-45d4-a967-808f04834d44.webp',golden:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/59f9cad9-29bf-44ed-ad9b-9964f127a3cc.webp',ginger:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/77d9c126-771b-402a-97ee-bf4f58cfb914.webp',peach:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/c455a1e3-0595-420b-ac9d-91b388a9472e.webp',rosewood:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/248b5f0a-3f53-4533-938f-9667b3fce2f3.webp',fushia:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/6e804b17-8d44-4707-be37-15f4475daa1f.webp',holly:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/7f3a74fc-e8e3-4dac-ab34-dcf81ee26388.webp',poinsettia:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/022bf0a6-caae-4900-9ce7-2c490c348c1d.webp',molten:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/1759a07b-1717-42a4-9ca5-3a9a5ad85cf3.webp',tomato:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/9b88e8da-6449-46dc-97cd-298f40048cbe.webp'};
+let pkCur=0;
 function pick(i,anim){const s=S[i],pk=$('pick');pk.style.setProperty('--c',s.cm);
  ['pkT','pkM','pkG','pkS'].forEach(id=>{const im=$(id),n=im.cloneNode();im.replaceWith(n)});
  $('pkS').src=SK[s.k];$('pkS').alt='Simulation des teintes '+s.m+' (mat) et '+s.g+' (gloss) sur peau claire, mate et foncée';
@@ -718,7 +729,8 @@ function pick(i,anim){const s=S[i],pk=$('pick');pk.style.setProperty('--c',s.cm)
  $('pkG').src='img/lg_'+s.k+'.webp';$('pkG').alt='Lèvres en '+s.g+', fini gloss';$('pkGn').textContent=s.g+' · '+s.gc;
  $('pkN').textContent=`DUO ${pad(i+1)} / ${N}`;$('pkTi').textContent=s.m+' & '+s.g;$('pkD').textContent=s.d;
  Object.assign($('pkAdd').dataset,{add:VID[s.k],name:'Gloss 2 en 1 · '+s.m,variant:'Mat '+s.m+' · Gloss '+s.g,price:1999,img:'img/tube_'+s.k+'.webp'});$('pkL').href='produit.html?duo='+s.k;
- $('lips').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));}
+ $('lips').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ $('pkRow').querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-pressed',j===i);if(j===i){const r=$('pkRow');r.scrollTo({left:b.offsetLeft-r.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}});pkCur=i;}
 
 /* Écoulement de couleurs des 10 duos */
 function drips(){const sv=$('drips');if(!sv)return;const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;
@@ -742,6 +754,8 @@ function drips(){const sv=$('drips');if(!sv)return;const W=sv.clientWidth,H=sv.c
  g+=`<rect x="-4" y="-40" width="${W+8}" height="${band+40}" fill="url(#dgl)"/></g>`+falls;
  sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.innerHTML=`<defs>${defs}</defs>${g}`}
 drips();addEventListener('resize',()=>{clearTimeout(drips.t);drips.t=setTimeout(drips,200)});
+$('pkRow').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});
+$('pkPrev').onclick=()=>pick((pkCur-1+S.length)%S.length);$('pkNext').onclick=()=>pick((pkCur+1)%S.length);
 $('lips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick(+b.dataset.i);b.style.transitionDelay='0ms'});
 pick(0);
 }

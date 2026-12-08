@@ -201,6 +201,10 @@ html.js .statement:not(.in) .lips button{transform:scale(0)}
 .pk-lip img{width:100%;height:100%;object-fit:cover;animation:pkFade .6s ease}
 .pk-lip figcaption{position:absolute;left:10px;bottom:10px;background:#fffffff2;border-radius:10px;padding:5px 10px;font-size:13px;line-height:1.3;color:#2a1517}.pk-lip figcaption b{display:block;font-size:14px}
 .pk-info{padding:6px 10px}
+.pk-skin{grid-column:1/-1;margin:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:center;border-top:1px solid #eadfd8;padding-top:16px}
+.pk-skin img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px;background:#f3e9df;display:block;animation:pkFade .6s ease}
+.pk-skin figcaption{font-size:15px;color:var(--mute);line-height:1.45}.pk-skin figcaption b{display:block;font:600 clamp(22px,2.2vw,28px)/1.15 "Playfair Display",serif;color:#2a1517;margin-bottom:6px}.pk-skin small{display:block;margin-top:10px;font-size:12px;opacity:.8}
+@media(max-width:700px){.pk-skin{grid-template-columns:minmax(0,1fr);gap:10px}}
 .pk-n{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--mute);margin:0 0 6px}
 .pk-info h3{font-size:clamp(26px,2.6vw,34px);color:#2a1517;margin:0 0 8px}
 .pk-d{font-size:15px!important;margin:0 0 10px!important;max-width:none!important}
@@ -315,6 +319,7 @@ header.lite{color:#2a1517}header.lite .logo span{color:#a87b2e}
   <figure class="pk-lip"><img id="pkG" alt=""><figcaption><b>Gloss</b><span id="pkGn"></span></figcaption></figure>
   <div class="pk-info"><p class="pk-n" id="pkN"></p><h3 id="pkTi"></h3><p class="pk-d" id="pkD"></p><p class="pk-p">19,99 €</p>
    <button class="btn pk-add" id="pkAdd" type="button">Ajouter au panier</button><a class="pk-l" id="pkL" href="produit.html">Voir le détail</a></div>
+  <figure class="pk-skin"><img id="pkS" alt="" loading="lazy" width="960" height="720"><figcaption><b>Sur toutes les carnations</b>Le même duo sur peau claire, mate et foncée : le mat en haut, le gloss en bas.<small>Visuel généré par IA, rendu indicatif.</small></figcaption></figure>
  </div>
 </section>
 
@@ -704,8 +709,10 @@ stage.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouc
 play();
 const st=$('statement');new IntersectionObserver(([e])=>{if(e.isIntersecting)st.classList.add('in')},{threshold:.12}).observe(st);
 $('lips').querySelectorAll('button').forEach((l,k)=>l.style.transitionDelay=(k*60)+'ms');
+const SK={dusted:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/857bdd3c-2401-45d4-a967-808f04834d44.webp',golden:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/59f9cad9-29bf-44ed-ad9b-9964f127a3cc.webp',ginger:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/77d9c126-771b-402a-97ee-bf4f58cfb914.webp',peach:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/c455a1e3-0595-420b-ac9d-91b388a9472e.webp',rosewood:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/248b5f0a-3f53-4533-938f-9667b3fce2f3.webp',fushia:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/6e804b17-8d44-4707-be37-15f4475daa1f.webp',holly:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/7f3a74fc-e8e3-4dac-ab34-dcf81ee26388.webp',poinsettia:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/022bf0a6-caae-4900-9ce7-2c490c348c1d.webp',molten:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/1759a07b-1717-42a4-9ca5-3a9a5ad85cf3.webp',tomato:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/9b88e8da-6449-46dc-97cd-298f40048cbe.webp'};
 function pick(i,anim){const s=S[i],pk=$('pick');pk.style.setProperty('--c',s.cm);
- ['pkT','pkM','pkG'].forEach(id=>{const im=$(id),n=im.cloneNode();im.replaceWith(n)});
+ ['pkT','pkM','pkG','pkS'].forEach(id=>{const im=$(id),n=im.cloneNode();im.replaceWith(n)});
+ $('pkS').src=SK[s.k];$('pkS').alt='Simulation des teintes '+s.m+' (mat) et '+s.g+' (gloss) sur peau claire, mate et foncée';
  $('pkT').src='img/cut_'+s.k+'.webp';$('pkT').alt='Le tube '+s.m+' et '+s.g;
  $('pkM').src='img/lm_'+s.k+'.webp';$('pkM').alt='Lèvres en '+s.m+', fini mat';$('pkMn').textContent=s.m+' · '+s.mc;
  $('pkG').src='img/lg_'+s.k+'.webp';$('pkG').alt='Lèvres en '+s.g+', fini gloss';$('pkGn').textContent=s.g+' · '+s.gc;

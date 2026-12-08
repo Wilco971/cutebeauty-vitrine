@@ -414,14 +414,15 @@ $('fam').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  const vis=[...document.querySelectorAll('#sw button')].filter(x=>{const ok=!f||FAM[x.dataset.k]===f;x.hidden=!ok;return ok});
  if(vis.length&&!vis.some(x=>x.getAttribute('aria-pressed')==='true'))vis[0].click()});
 $('sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=S.find(s=>s.k===b.dataset.k);document.querySelectorAll('#sw button').forEach(x=>x.setAttribute('aria-pressed',x===b));paint(true)});
+const LIP={'lm_rosewood':'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/75ab1dff-9357-459c-844a-e31a1df8b8c2.webp','lg_rosewood':'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/ae1c69e9-3cfc-479e-8344-1577b1f31e37.webp'},lip=(t,k)=>LIP[t+'_'+k]||'img/'+t+'_'+k+'.webp';
 const SK={dusted:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/857bdd3c-2401-45d4-a967-808f04834d44.webp',golden:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/59f9cad9-29bf-44ed-ad9b-9964f127a3cc.webp',ginger:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/77d9c126-771b-402a-97ee-bf4f58cfb914.webp',peach:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/c455a1e3-0595-420b-ac9d-91b388a9472e.webp',rosewood:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/248b5f0a-3f53-4533-938f-9667b3fce2f3.webp',fushia:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/6e804b17-8d44-4707-be37-15f4475daa1f.webp',holly:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/7f3a74fc-e8e3-4dac-ab34-dcf81ee26388.webp',poinsettia:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/022bf0a6-caae-4900-9ce7-2c490c348c1d.webp',molten:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/1759a07b-1717-42a4-9ca5-3a9a5ad85cf3.webp',tomato:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/9b88e8da-6449-46dc-97cd-298f40048cbe.webp'};
 function paint(swap){
  $('sname').textContent=cur.m+' ('+cur.mc+') & '+cur.g+' ('+cur.gc+')';
- $('dm').src='img/lm_'+cur.k+'.webp';$('dm').alt='Lèvres en '+cur.m+', fini mat';$('dmn').textContent=' · '+cur.m;
- $('dg').src='img/lg_'+cur.k+'.webp';$('dg').alt='Lèvres en '+cur.g+', fini gloss';$('dgn').textContent=' · '+cur.g;
+ $('dm').src=lip('lm',cur.k);$('dm').alt='Lèvres en '+cur.m+', fini mat';$('dmn').textContent=' · '+cur.m;
+ $('dg').src=lip('lg',cur.k);$('dg').alt='Lèvres en '+cur.g+', fini gloss';$('dgn').textContent=' · '+cur.g;
  $('sk').src=SK[cur.k];$('sk').alt='Simulation des teintes '+cur.m+' (mat) et '+cur.g+' (gloss) sur peau claire, mate et foncée';
  $('dt').src='img/tube_'+cur.k+'.webp';$('dt').alt='Le tube '+cur.m+' et '+cur.g;
- $('cm').src='img/lm_'+cur.k+'.webp';$('cg').src='img/lg_'+cur.k+'.webp';
+ $('cm').src=lip('lm',cur.k);$('cg').src=lip('lg',cur.k);
  $('pk1').src=$('stt').src='img/tube_'+cur.k+'.webp';$('pk1n').textContent=cur.m+' & '+cur.g;
  document.querySelector('#b3 i').style.background=`linear-gradient(90deg,${cur.cm} 50%,${cur.cg} 50%)`;
  if(swap){const f=track.children[1];if(f){f.querySelector('img').src='img/sw_'+cur.k+'.webp';$('thumbs').children[1].querySelector('img').src='img/sw_'+cur.k+'.webp'}if(matchMedia('(min-width:861px)').matches)go(1)}

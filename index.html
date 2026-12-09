@@ -65,7 +65,7 @@ header.on{background:#fbf7f4ee;backdrop-filter:blur(10px);color:var(--ink);box-s
 </style>
 <header id="hd"><div class="wrap hd">
   <a class="logo" href="#haut" aria-label="CUTE BEAUTY, accueil"><b>CUTE</b><span>BEAUTY</span></a>
-  <nav aria-label="Navigation principale"><a href="#story">Les duos</a><a href="#marque">La marque</a><a href="#gloss">Le gloss</a><a href="#duos">Nuancier</a><a href="#baume">Le baume</a><a href="#shooting">Le shooting</a></nav>
+  <nav aria-label="Navigation principale"><a href="#story">Les duos</a><a href="#atelier">3D</a><a href="#quiz">Mon duo</a><a href="#marque">La marque</a><a href="#gloss">Le gloss</a><a href="#duos">Nuancier</a><a href="#baume">Le baume</a><a href="#shooting">Le shooting</a></nav>
   <div class="hda"><a class="btn" href="produit.html">Acheter</a><button class="cb-cart" type="button" data-cart-open aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cb-n">0</span></button></div>
 </div></header>
 
@@ -332,6 +332,80 @@ header.lite{color:#2a1517}header.lite .logo span{color:#a87b2e}
  </div>
 </section>
 
+<style>
+.atl{background:radial-gradient(90% 80% at 70% 40%,#3a0c14,#1a0508 70%);color:#f6ece4;overflow:hidden}
+.atl .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,5vw,72px);align-items:center}
+@media(max-width:860px){.atl .wrap{grid-template-columns:minmax(0,1fr)}.atl-stage{order:-1;height:62svh;min-height:380px}}
+.atl .kick{color:#e2c07a}.atl h2 em{color:#f3c9a6}.atl .lead{color:#e9d3cd}
+.atl-stage{position:relative;height:min(78svh,680px);min-height:440px;border-radius:28px;background:radial-gradient(60% 55% at 50% 45%,var(--glow,#c21e2155),#0000 70%);cursor:grab;touch-action:pan-y;user-select:none}
+.atl-stage:active{cursor:grabbing}
+.atl-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.atl-stage .fb{position:absolute;inset:8% 0;margin:auto;height:84%;object-fit:contain}
+.atl-hint{position:absolute;left:50%;bottom:16px;translate:-50% 0;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.14em;color:#f6ece4b3;display:flex;gap:10px;align-items:center;white-space:nowrap;pointer-events:none}
+.atl-hint svg{width:18px;height:18px}
+.atl-name{font:600 clamp(26px,3vw,36px)/1.1 "Playfair Display",Georgia,serif;margin:22px 0 4px}
+.atl-codes{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;color:#f6ece4aa;margin:0 0 18px}
+.atl-sw{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.atl-sw button{width:42px;height:42px;border-radius:50%;border:2px solid #1a0508;box-shadow:0 0 0 1px #f6ece433;padding:0;cursor:pointer;background:linear-gradient(135deg,var(--m) 50%,var(--g) 50%);transition:transform .25s}
+.atl-sw button:hover{transform:scale(1.08)}.atl-sw button[aria-pressed=true]{box-shadow:0 0 0 2px #f6ece4;transform:scale(1.12)}
+.atl-act{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.atl-act .btn{border:0;cursor:pointer;font:700 16px "DM Sans",sans-serif;background:#fbf3ee;color:#2a1517}
+.atl-act a{color:#f6ece4;font-weight:600;text-underline-offset:4px}
+.atl-feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:30px}
+.atl-feat div{border-top:1px solid #f6ece433;padding-top:12px;font-size:14px;color:#e9d3cd}.atl-feat b{display:block;color:#fff;font-size:15px}
+</style>
+<section class="atl band" id="atelier" aria-labelledby="atlT">
+ <div class="wrap">
+  <div class="rv">
+   <p class="kick">L'atelier 3D</p>
+   <h2 id="atlT">Faites-le tourner. <em>Choisissez-le.</em></h2>
+   <p class="lead">Glissez pour faire pivoter le tube et voyez chaque duo sous toutes ses faces : le mat en haut, le gloss en bas.</p>
+   <p class="atl-name" id="atlN">Tomato &amp; Red Alert</p>
+   <p class="atl-codes" id="atlC">MAT YG01 · GLOSS CC07</p>
+   <div class="atl-sw" id="atlSw" role="group" aria-label="Changer la teinte du tube 3D"></div>
+   <div class="atl-act"><button class="btn" type="button" id="atlAdd">Ajouter au panier · 19,99 €</button><a id="atlL" href="produit.html">Voir le détail</a></div>
+   <div class="atl-feat"><div><b>2 finis</b>mat et gloss</div><div><b>Jusqu'à 6 h</b>de tenue</div><div><b>Vegan</b>non testé sur les animaux</div></div>
+  </div>
+  <div class="atl-stage" id="atlStage" aria-label="Tube 3D interactif" role="img">
+   <img class="fb" id="atlFb" src="img/cut_tomato.webp" alt="">
+   <span class="atl-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M4 12l3-3M4 12l3 3M20 12l-3-3M20 12l-3 3"/></svg>GLISSEZ POUR FAIRE TOURNER</span>
+  </div>
+ </div>
+</section>
+
+<style>
+.quiz{background:#f3e6e0}
+.qz{max-width:980px;margin:0 auto;background:#fff;border-radius:30px;padding:clamp(22px,4vw,48px);box-shadow:0 40px 80px -50px #4a101880;text-align:left}
+.qz-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
+.qz-bar{flex:1;max-width:220px;height:4px;border-radius:4px;background:#ead9d2;overflow:hidden}.qz-bar i{display:block;height:100%;width:50%;background:var(--wine);transition:width .5s}
+.qz-step{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--mute)}
+.qz h3{font-size:clamp(26px,3vw,38px);margin:0 0 22px}
+.qz-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.qz-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qz-opts button{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:120px;padding:16px;border-radius:18px;border:1.5px solid #ead9d2;background:#fbf7f4;cursor:pointer;text-align:left;font:600 16px "DM Sans",sans-serif;color:#2a1517;transition:border-color .2s,transform .2s,box-shadow .2s}
+.qz-opts button:hover{border-color:var(--wine);transform:translateY(-3px);box-shadow:0 14px 30px -18px #4a1018aa}
+.qz-opts i{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 -6px 10px #0002}
+.qz-opts small{font-weight:400;color:var(--mute);font-size:13px;line-height:1.35}
+.qz-res{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+@media(max-width:700px){.qz-res{grid-template-columns:100px minmax(0,1fr)}.qz-res .ql{display:none}}
+.qz-res .qt{position:relative;height:280px;border-radius:20px;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--c) 25%,#fff),#f6f0ea 70%)}
+.qz-res .qt img{position:absolute;inset:5%;width:90%;height:90%;object-fit:contain;filter:drop-shadow(0 16px 14px #0004)}
+.qz-res .ql img{width:100%;height:280px;object-fit:cover;border-radius:20px}
+.qz-res h4{margin:4px 0 8px;font:600 clamp(24px,2.6vw,32px)/1.1 "Playfair Display",Georgia,serif}
+.qz-res p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.qz-res .btn{border:0;cursor:pointer;font:700 16px "DM Sans",sans-serif;background:var(--c)}
+.qz-alt{font-size:14px;color:var(--mute);margin-top:14px}.qz-alt button{border:0;background:none;color:#2a1517;font:600 14px "DM Sans";text-decoration:underline;cursor:pointer;padding:0}
+.qz-back{border:0;background:none;font:600 14px "DM Sans",sans-serif;color:var(--mute);cursor:pointer;text-decoration:underline;padding:0}
+.qz-note{font-size:12.5px;color:var(--mute);margin:18px 0 0}
+</style>
+<section class="quiz band" id="quiz" aria-labelledby="qzT">
+ <div class="wrap" style="text-align:center">
+  <p class="kick">Le conseil beauté</p>
+  <h2 id="qzT" style="margin-bottom:30px">Trouvez <em>votre duo</em> en 2 questions.</h2>
+  <div class="qz" id="qz" aria-live="polite"></div>
+ </div>
+</section>
+
 <div class="ticker" aria-hidden="true"><div><span>Mat & brillant</span><span>10 duos, 20 teintes</span><span>Formule vegan</span><span>Non testé sur les animaux</span><span>Toutes les carnations</span><span>Curcuma & citron</span><span>Mat & brillant</span><span>10 duos, 20 teintes</span><span>Formule vegan</span><span>Non testé sur les animaux</span><span>Toutes les carnations</span><span>Curcuma & citron</span></div></div>
 
 <style>
@@ -546,6 +620,39 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}footer a{text-
 .cp{border-top:1px solid #ffffff1f;margin-top:34px;padding-top:18px;font-size:13px;color:#a98d87}
 </style>
 <style>
+.nl{background:#fbf3ee;padding:clamp(56px,8vw,110px) max(5vw,18px)}
+.nl-in{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -50px #4a101880}
+@media(max-width:820px){.nl-in{grid-template-columns:minmax(0,1fr)}}
+.nl-pic{position:relative;min-height:340px}.nl-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nl-tx{padding:clamp(26px,4vw,56px);display:flex;flex-direction:column;justify-content:center}
+.nl-tx h2{font-size:clamp(30px,3.6vw,46px);margin:0 0 12px}
+.nl-tx p{color:var(--mute);margin:0 0 22px}
+.nl-f{display:flex;gap:10px;flex-wrap:wrap}
+.nl-f input{flex:1 1 220px;min-height:54px;border:1.5px solid #ead9d2;border-radius:999px;padding:0 20px;font:16px "DM Sans",sans-serif;background:#fbf7f4;color:#2a1517}
+.nl-f input:focus{outline:none;border-color:var(--wine)}
+.nl-f button{border:0;cursor:pointer;font:700 16px "DM Sans",sans-serif}
+.nl-ok{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-size:13px;color:var(--mute)}.nl-ok span::before{content:"✓ ";color:var(--wine);font-weight:700}
+.nl-legal{font-size:12px;color:var(--mute);margin:14px 0 0}
+</style>
+<section class="nl" aria-labelledby="nlT">
+ <div class="nl-in">
+  <div class="nl-pic"><img src="img/s16.webp" alt="Portrait en robe de dentelle blanche, gloss rouge en main" loading="lazy"></div>
+  <div class="nl-tx">
+   <p class="kick">Le cercle CUTE BEAUTY</p>
+   <h2>Les nouvelles teintes, <em>avant tout le monde.</em></h2>
+   <p>Inscrivez-vous pour être prévenue des lancements, des offres de saison et des conseils de nos maquilleuses.</p>
+   <form class="nl-f" method="post" action="https://cutebeauty.fr/contact#contact_form" accept-charset="UTF-8">
+    <input type="hidden" name="form_type" value="customer"><input type="hidden" name="utf8" value="✓"><input type="hidden" name="contact[tags]" value="newsletter,site-vitrine">
+    <label class="sr" for="nlE" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Adresse e-mail</label>
+    <input id="nlE" type="email" name="contact[email]" required placeholder="Votre adresse e-mail" autocomplete="email">
+    <button class="btn" type="submit">Je m'inscris</button>
+   </form>
+   <div class="nl-ok"><span>Offres de saison</span><span>Lancements en avant-première</span><span>Désinscription en un clic</span></div>
+   <p class="nl-legal">En vous inscrivant, vous acceptez de recevoir nos e-mails. Voir notre <a href="https://cutebeauty.fr/policies/privacy-policy">politique de confidentialité</a>.</p>
+  </div>
+ </div>
+</section>
+<style>
 .ft2{position:relative;overflow:hidden;background:linear-gradient(180deg,#4a0811 0%,#7a0f1c 48%,#b8394a 100%);color:#f6ece4;font:16px/1.5 "DM Sans",system-ui,sans-serif;padding:clamp(48px,6vw,84px) max(5vw,18px) 26px}
 .ft2 a{color:inherit;text-decoration:none}.ft2 a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 .ft2-in{max-width:1240px;margin:0 auto}
@@ -759,8 +866,121 @@ $('pkRow').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 $('pkPrev').onclick=()=>pick((pkCur-1+S.length)%S.length);$('pkNext').onclick=()=>pick((pkCur+1)%S.length);
 $('lips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick(+b.dataset.i);b.style.transitionDelay='0ms'});
 pick(0);
+
+/* ===== Atelier 3D ===== */
+(()=>{
+ const stg=$('atlStage');if(!stg)return;let cur3=0,api=null;
+ $('atlSw').innerHTML=S.map((s,i)=>`<button type="button" style="--m:${s.cm};--g:${s.cg}" aria-pressed="${i===0}" aria-label="${s.m} et ${s.g}" data-i="${i}"></button>`).join('');
+ function setDuo(i){cur3=i;const s=S[i];$('atlN').textContent=s.m+' & '+s.g;$('atlC').textContent=`MAT ${s.mc} · GLOSS ${s.gc}`;
+  $('atlSw').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));stg.style.setProperty('--glow',s.cm+'66');
+  Object.assign($('atlAdd').dataset,{add:VID[s.k],name:'Gloss 2 en 1 · '+s.m,variant:'Mat '+s.m+' · Gloss '+s.g,price:1999,img:'img/tube_'+s.k+'.webp'});$('atlL').href='produit.html?duo='+s.k;
+  $('atlFb').src='img/cut_'+s.k+'.webp';if(api)api.color(s)}
+ $('atlSw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setDuo(+b.dataset.i)});
+ setDuo(0);
+ function load(){const sc=document.createElement('script');sc.src='three.min.js';sc.onload=()=>{try{api=build();api.color(S[cur3]);$('atlFb').style.display='none'}catch(e){console.warn(e)}};document.head.appendChild(sc)}
+ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();load()}},{rootMargin:'400px'}).observe(stg);
+ function build(){
+  const T=THREE,R=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+  R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.physicallyCorrectLights=true;
+  stg.appendChild(R.domElement);
+  const scene=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.1,100);cam.position.set(0,0,13.2);
+  // studio environment: soft boxes on a warm grey
+  const ec=document.createElement('canvas');ec.width=1024;ec.height=512;const g=ec.getContext('2d');
+  let gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#6e5a58');gr.addColorStop(.5,'#3b2e2e');gr.addColorStop(1,'#1c1414');g.fillStyle=gr;g.fillRect(0,0,1024,512);
+  const box=(x,w,a)=>{const l=g.createLinearGradient(x-w,0,x+w,0);l.addColorStop(0,'rgba(255,250,240,0)');l.addColorStop(.5,`rgba(255,250,240,${a})`);l.addColorStop(1,'rgba(255,250,240,0)');g.fillStyle=l;g.fillRect(x-w,40,w*2,420)};
+  box(170,60,1);box(330,22,.9);box(600,80,.55);box(820,30,.85);
+  g.fillStyle='rgba(255,236,210,.9)';g.fillRect(380,0,260,40);
+  const et=new T.CanvasTexture(ec);et.mapping=T.EquirectangularReflectionMapping;et.encoding=T.sRGBEncoding;
+  const pm=new T.PMREMGenerator(R);scene.environment=pm.fromEquirectangular(et).texture;
+  scene.add(new T.HemisphereLight(0xfff4ec,0x2a1416,.6));const key=new T.DirectionalLight(0xffffff,2.2);key.position.set(-4,5,6);scene.add(key);const rim=new T.DirectionalLight(0xffd9c0,1.4);rim.position.set(5,2,-4);scene.add(rim);
+  const grp=new T.Group(),tilt=new T.Group();tilt.add(grp);tilt.rotation.z=.16;scene.add(tilt);
+  const H=5.6,Rg=.5,top=H/2,ya=top-.34*H,yb=top-.64*H,bot=-H/2,seg=96;
+  // band texture
+  const bc=document.createElement('canvas');bc.width=1024;bc.height=512;const b=bc.getContext('2d');b.fillStyle='#f7f3ee';b.fillRect(0,0,1024,512);
+  const logo=x=>{b.save();b.translate(x,256);b.rotate(Math.PI/2);b.textAlign='center';b.textBaseline='middle';b.fillStyle='#b8893a';
+   b.font='700 74px "DM Sans",Arial,sans-serif';const w1=b.measureText('CUTE').width;b.font='400 74px "DM Sans",Arial,sans-serif';const w2=b.measureText('BEAUTY').width;const tw=w1+w2;
+   b.font='700 74px "DM Sans",Arial,sans-serif';b.textAlign='left';b.fillText('CUTE',-tw/2,0);b.font='400 74px "DM Sans",Arial,sans-serif';b.fillText('BEAUTY',-tw/2+w1,0);
+   b.translate(tw/2-30,-58);b.beginPath();b.moveTo(-16,10);b.lineTo(-12,-8);b.lineTo(-5,2);b.lineTo(0,-12);b.lineTo(5,2);b.lineTo(12,-8);b.lineTo(16,10);b.closePath();b.fill();b.restore()};
+  logo(512);logo(0);logo(1024);
+  const bt=new T.CanvasTexture(bc);bt.encoding=T.sRGBEncoding;bt.anisotropy=8;bt.wrapS=T.RepeatWrapping;bt.offset.x=.5;
+  const band=new T.Mesh(new T.CylinderGeometry(Rg*1.012,Rg*1.012,ya-yb,seg,1,true),new T.MeshPhysicalMaterial({map:bt,roughness:.42,clearcoat:.6,clearcoatRoughness:.3}));band.position.y=(ya+yb)/2;grp.add(band);
+  const goldM=new T.MeshStandardMaterial({color:0xd9b46a,metalness:1,roughness:.22});
+  [ya,yb].forEach(y=>{const r=new T.Mesh(new T.CylinderGeometry(Rg*1.02,Rg*1.02,.045,seg,1,true),goldM);r.position.y=y;grp.add(r)});
+  // inner products
+  const lathe=(pts)=>new T.LatheGeometry(pts.map(p=>new T.Vector2(p[0],p[1])),seg);
+  const cap=(r,y0,y1,roundTop)=>{const p=[[0,y0],[r,y0]],n=14;if(roundTop){p.push([r,y1-r*.9]);for(let k=1;k<=n;k++){const a=k/n*Math.PI/2;p.push([r*Math.cos(a),y1-r*.9+Math.sin(a)*r*.9])}}else{p.push([r,y1])};return lathe(p)};
+  const matM=new T.MeshPhysicalMaterial({color:0xc21e21,roughness:.62,clearcoat:.05,sheen:0});
+  const glM=new T.MeshPhysicalMaterial({color:0xd9303a,roughness:.18,clearcoat:1,clearcoatRoughness:.05,metalness:.05});
+  const mat=new T.Mesh(cap(Rg*.74,ya,top-.12,true),matM);grp.add(mat);
+  const glPts=[[0,yb],[Rg*.76,yb],[Rg*.76,bot+.32]];for(let k=1;k<=10;k++){const a=k/10*Math.PI/2;glPts.push([Rg*.76*Math.cos(a),bot+.32-Math.sin(a)*.16])}
+  const gl=new T.Mesh(lathe(glPts.reverse()),glM);grp.add(gl);
+  // sparkle on gloss
+  const spc=document.createElement('canvas');spc.width=256;spc.height=256;const sx=spc.getContext('2d');sx.fillStyle='#000';sx.fillRect(0,0,256,256);for(let k=0;k<900;k++){sx.fillStyle=`rgba(255,255,255,${Math.random()*.9})`;sx.fillRect(Math.random()*256,Math.random()*256,1.2,1.2)}
+  const spt=new T.CanvasTexture(spc);spt.wrapS=spt.wrapT=T.RepeatWrapping;spt.repeat.set(3,4);glM.emissiveMap=spt;glM.emissive=new T.Color(0x553333);
+  // glass shells: body tint + additive reflections
+  const shell=(y0,y1)=>new T.CylinderGeometry(Rg,Rg,y0-y1,seg,1,false);
+  const tintM=new T.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.1,roughness:.05,depthWrite:false});
+  const refM=new T.MeshPhysicalMaterial({color:0x000000,roughness:.03,metalness:0,clearcoat:1,clearcoatRoughness:.02,envMapIntensity:2.4,blending:T.AdditiveBlending,transparent:true,depthWrite:false});
+  [[top,ya],[yb,bot]].forEach(([y0,y1])=>{[tintM,refM].forEach((m,k)=>{const s=new T.Mesh(shell(y0,y1),m);s.position.y=(y0+y1)/2;s.renderOrder=2+k;grp.add(s)})});
+  const edgeM=new T.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.35,roughness:.1,depthWrite:false});
+  [[top,.06],[bot,.06]].forEach(([y])=>{const r=new T.Mesh(new T.TorusGeometry(Rg*.97,.035,12,seg),edgeM);r.rotation.x=Math.PI/2;r.position.y=y;grp.add(r)});
+  // contact shadow
+  const shc=document.createElement('canvas');shc.width=shc.height=128;const sh=shc.getContext('2d'),sg=sh.createRadialGradient(64,64,0,64,64,64);sg.addColorStop(0,'rgba(0,0,0,.55)');sg.addColorStop(1,'rgba(0,0,0,0)');sh.fillStyle=sg;sh.fillRect(0,0,128,128);
+  const shd=new T.Mesh(new T.PlaneGeometry(3.4,1.1),new T.MeshBasicMaterial({map:new T.CanvasTexture(shc),transparent:true,depthWrite:false}));shd.position.set(.45,-3.35,-1);shd.rotation.x=-1.2;scene.add(shd);
+  // interaction
+  let ry=-.5,vy=.0,dragging=false,lx=0,rx=0,trx=0,idle=0;
+  const down=e=>{dragging=true;lx=e.clientX;idle=0;stg.setPointerCapture&&stg.setPointerCapture(e.pointerId)};
+  const move=e=>{if(!dragging)return;const dx=e.clientX-lx;lx=e.clientX;vy=dx*.012;ry+=vy;trx=Math.max(-.25,Math.min(.25,(e.offsetY/stg.clientHeight-.5)*.5))};
+  const up=()=>{dragging=false};
+  stg.addEventListener('pointerdown',down);stg.addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  stg.tabIndex=0;stg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){vy=-.08}if(e.key==='ArrowRight'){vy=.08}});
+  const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function size(){const w=stg.clientWidth,h=stg.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=Math.max(13.2,13.2*(.62/(w/h)));cam.updateProjectionMatrix()}
+  size();new ResizeObserver(size).observe(stg);
+  let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)requestAnimationFrame(tick)}).observe(stg);
+  const target={m:new T.Color(0xc21e21),g:new T.Color(0xd9303a)};let t0=performance.now();
+  function tick(now){if(!vis)return;const dt=Math.min(.05,(now-t0)/1000);t0=now;
+   if(!dragging){vy*=.94;idle+=dt;if(idle>1.2&&!rm)vy+=(.35*dt-vy)*.05;ry+=vy}
+   rx+=(trx-rx)*.08;if(!dragging)trx*=.96;
+   grp.rotation.y=ry;tilt.rotation.x=rx;tilt.position.y=rm?0:Math.sin(now/1400)*.08;
+   matM.color.lerp(target.m,.12);glM.color.lerp(target.g,.12);glM.emissive.copy(glM.color).multiplyScalar(.35);
+   spt.offset.y=now/9000;
+   R.render(scene,cam);requestAnimationFrame(tick)}
+  window.__atl={setRy:v=>{ry=v;vy=0;idle=-999}};
+  requestAnimationFrame(tick);
+  return{color(s){target.m.set(s.cm).convertSRGBToLinear();target.g.set(s.cg).convertSRGBToLinear();idle=0;vy+=.18}};
+ }
+})();
+
+/* ===== Quiz ===== */
+(()=>{
+ const qz=$('qz');if(!qz)return;
+ const K={};S.forEach((s,i)=>K[s.k]=i);
+ const Q1=[['claire','Claire','Porcelaine à beige clair','#f2d3bd'],['medium','Médium','Beige doré à olive','#d9a47d'],['mate','Mate','Caramel à ambré','#a8693f'],['foncee','Foncée','Cacao à ébène','#5e3420']];
+ const Q2=[['nude','Nude naturel','Pour tous les jours','linear-gradient(135deg,#c57460 50%,#e3b29c 50%)'],['corail','Frais & lumineux','Un éclat corail, solaire','linear-gradient(135deg,#ea7565 50%,#f29a85 50%)'],['rouge','Rouge iconique','Le classique des grands soirs','linear-gradient(135deg,#c6182e 50%,#d9303a 50%)'],['audace','Audacieux','Profond ou pop, assumé','linear-gradient(135deg,#b52662 50%,#84313c 50%)']];
+ const M={nude:{claire:['golden','ginger'],medium:['ginger','golden'],mate:['ginger','dusted'],foncee:['dusted','ginger']},
+  corail:{claire:['peach','tomato'],medium:['peach','tomato'],mate:['tomato','peach'],foncee:['tomato','holly']},
+  rouge:{claire:['poinsettia','holly'],medium:['holly','poinsettia'],mate:['molten','poinsettia'],foncee:['molten','holly']},
+  audace:{claire:['fushia','rosewood'],medium:['fushia','rosewood'],mate:['rosewood','fushia'],foncee:['rosewood','fushia']}};
+ let a1=null;
+ const opts=(L,step)=>`<div class="qz-opts">${L.map(o=>`<button type="button" data-v="${o[0]}" data-s="${step}"><i style="background:${o[3]}"></i>${o[1]}<small>${o[2]}</small></button>`).join('')}</div>`;
+ function q1(){qz.innerHTML=`<div class="qz-top"><span class="qz-step">QUESTION 1 / 2</span><span class="qz-bar"><i style="width:50%"></i></span></div><h3>Quelle est votre carnation ?</h3>${opts(Q1,1)}`}
+ function q2(){qz.innerHTML=`<div class="qz-top"><button class="qz-back" type="button" data-back>← Retour</button><span class="qz-bar"><i style="width:100%"></i></span></div><h3>Quel effet recherchez-vous ?</h3>${opts(Q2,2)}`}
+ function res(keys,alt){const s=S[K[keys[0]]],o=S[K[keys[1]]];qz.style.setProperty('--c',s.cm);
+  qz.innerHTML=`<div class="qz-top"><span class="qz-step">NOTRE SUGGESTION</span><button class="qz-back" type="button" data-restart>Recommencer</button></div>
+  <div class="qz-res" style="--c:${s.cm}"><div class="qt"><img src="img/cut_${s.k}.webp" alt="Le tube ${s.m} et ${s.g}"></div><div class="ql"><img src="img/lm_${s.k}.webp" alt="Lèvres en ${s.m}"></div>
+  <div><p class="qz-step">${s.mc} MAT · ${s.gc} GLOSS</p><h4>${s.m} &amp; ${s.g}</h4><p>${s.d}</p><button class="btn" type="button" data-add="${VID[s.k]}" data-name="Gloss 2 en 1 · ${s.m}" data-variant="Mat ${s.m} · Gloss ${s.g}" data-price="1999" data-img="img/tube_${s.k}.webp">Ajouter au panier · 19,99 €</button>
+  <p class="qz-alt">Vous hésitez ? Découvrez aussi <button type="button" data-alt="${o.k}">${o.m} &amp; ${o.g}</button>.</p></div></div>
+  <p class="qz-note">Une suggestion indicative pour vous guider : chaque duo se porte sur toutes les carnations.</p>`}
+ qz.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.add)return;
+  if(b.dataset.s==='1'){a1=b.dataset.v;q2()}else if(b.dataset.s==='2'){res(M[b.dataset.v][a1])}
+  else if('back' in b.dataset||'restart' in b.dataset){q1()}else if(b.dataset.alt){const cur=S.find(x=>x.m===qz.querySelector('h4').textContent.split(' & ')[0]);res([b.dataset.alt,cur?cur.k:'tomato'])}});
+ q1();
+})();
+
 }
 </script>
 <script src="cart.js?v=3"></script>
+<script src="premium.js?v=1"></script>
 </body>
 </html>

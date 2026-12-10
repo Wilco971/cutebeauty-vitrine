@@ -13,13 +13,13 @@ const css=`
 .nx-garl img{width:calc(100% / var(--n,3) + 4px);margin:0 -2px;height:auto;max-width:none;filter:drop-shadow(0 12px 14px #3a0d1240);transform-origin:50% 0;animation:nxGarl 6s ease-in-out infinite alternate}
 @keyframes nxGarl{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg) translateY(3px)}}
 .nx-br{position:absolute;pointer-events:none;z-index:4;filter:drop-shadow(0 12px 14px #3a0d1240);animation:nxBr 7s ease-in-out infinite alternate}
-@keyframes nxBr{from{transform:rotate(var(--r,0deg))}to{transform:rotate(calc(var(--r,0deg) + 2deg))}}
+@keyframes nxBr{from{transform:rotate(var(--r,0deg))}to{transform:rotate(calc(var(--r,0deg) + 1.5deg))}}
 .nx-badge{display:inline-flex;align-items:center;gap:8px;background:#7a0f1c;color:#fff;border-radius:999px;padding:6px 14px 6px 8px;font:700 13px "DM Sans",sans-serif;margin-bottom:14px;box-shadow:0 8px 20px -10px #7a0f1caa}
 .nx-badge img{width:22px;height:22px}
 @media (prefers-reduced-motion:reduce){.nx-hang,.nx-fl,.nx-garl img,.nx-br{animation:none}}
 `;
 const st=d.createElement('style');st.textContent=css;d.head.appendChild(st);
-const IMG=n=>'img/noel_'+n+'.webp';
+const IMG=n=>'img/noel_'+n+'.webp?v=3';
 function hang(parent,list){if(!parent)return;if(getComputedStyle(parent).position==='static')parent.style.position='relative';
  list.forEach(o=>{const h=d.createElement('div');h.className='nx-hang';h.setAttribute('aria-hidden','true');h.style.cssText=`${o.side}:${o.x};--len:${o.len}px;--sz:${o.sz}px;--sw:${o.sw}s;--dl:${o.dl}s;--a:${o.a}deg`;
   h.innerHTML=`<i></i><img src="${IMG(o.img)}" alt="" loading="lazy">`;parent.appendChild(h)})}
@@ -38,11 +38,11 @@ hang(d.getElementById('hero'),mob?[
  {side:'left',x:'37%',len:80,sz:54,sw:6,dl:-2.4,a:6,img:'star'}
 ]);
 /* coffret près du bouton Acheter */
-float(d.querySelector('.hcopy'),[{pos:mob?'right:4px;top:-86px':'right:-200px;bottom:-6px',sz:mob?60:110,d:6,img:'gift',r0:-8,r1:4}]);
+float(d.querySelector('.hcopy'),[{pos:mob?'right:2px;top:-6px':'right:-250px;bottom:-30px',sz:mob?66:190,d:6,img:'gift',r0:-8,r1:4}]);
 /* houx et étoile dans les sections */
 float(d.getElementById('collection3d'),[{pos:'left:3%;top:40px',sz:120*k,img:'holly',d:8},{pos:'right:4%;top:60px',sz:70*k,img:'star',d:6,dl:-2}]);
 float(d.getElementById('statement'),[{pos:'left:6%;bottom:12%',sz:80*k,img:'bauble_gold',d:7},{pos:'right:7%;bottom:18%',sz:70*k,img:'flake',d:9,r0:-30,r1:30}]);
-float(d.getElementById('quiz'),[{pos:'right:5%;top:40px',sz:110*k,img:'gift',d:7,r0:4,r1:-6}]);
+float(d.getElementById('quiz'),[{pos:mob?'right:2%;top:-10px':'right:5%;top:40px',sz:110*k,img:'gift',d:7,r0:4,r1:-6}]);
 float(d.querySelector('.nl-in'),[{pos:'left:-26px;top:-30px',sz:90*k,img:'holly',d:8,r0:-14,r1:-4}]);
 float(d.getElementById('ft2'),[{pos:'right:6%;top:30px',sz:76*k,img:'bauble_red',d:6},{pos:'right:13%;top:90px',sz:52*k,img:'star',d:7,dl:-1}]);
 /* page produit */
@@ -55,11 +55,11 @@ garl(d.querySelector('.nl'),'-6px');
 garl(d.getElementById('ft2'),'-6px');
 
 /* branches de sapin */
-function branch(parent,pos,w,r,flip){if(!parent)return;if(getComputedStyle(parent).position==='static')parent.style.position='relative';const im=d.createElement('img');im.className='nx-br';im.src=IMG('branch');im.alt='';im.loading='lazy';im.setAttribute('aria-hidden','true');im.style.cssText=`${pos};width:${w}px;--r:${r}deg;${flip?'scale:-1 1;':''}`;parent.appendChild(im)}
-branch(d.getElementById('hero'),mob?'right:-60px;top:62px':'right:-70px;bottom:-20px',mob?160:320,8,true);
-branch(d.getElementById('quiz'),'left:-50px;bottom:20px',mob?180:300,6,false);
-branch(d.getElementById('atelier'),'right:-60px;top:20px',mob?160:280,-10,true);
-branch(d.getElementById('baume'),'left:-50px;top:30px',mob?160:260,10,false);
+function branch(parent,pos,w,r,flip){if(!parent)return;if(getComputedStyle(parent).position==='static')parent.style.position='relative';const im=d.createElement('img');im.className='nx-br';im.src=IMG('branch');im.alt='';im.loading='lazy';im.setAttribute('aria-hidden','true');im.style.cssText=`${pos};width:${w}px;--r:${r}deg;transform-origin:50% 0;${flip?'scale:-1 1;':''}`;parent.appendChild(im)}
+branch(d.getElementById('hero'),mob?'right:0;top:0':'right:0;top:0',mob?170:390,0,true);
+branch(d.getElementById('quiz'),'left:0;top:0',mob?150:400,0,false);
+branch(d.getElementById('atelier'),'right:0;top:0',mob?200:380,0,true);
+branch(d.getElementById('baume'),'left:0;top:0',mob?200:360,0,false);
 /* badge Noël dans l'ouverture */
 const kick=d.querySelector('.hcopy .kick');if(kick){const b=d.createElement('div');b.className='nx-badge';b.innerHTML=`<img src="${IMG('star')}" alt="">Collection de Noël · Trio −30 %`;kick.before(b)}
 /* neige légère */

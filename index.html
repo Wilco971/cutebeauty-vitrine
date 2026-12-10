@@ -395,7 +395,7 @@ html.js .coll:not(.in) .coll-it{opacity:0;transform:translateY(60px)}
    <div class="atl-feat"><div><b>2 finis</b>mat et gloss</div><div><b>Jusqu'à 6 h</b>de tenue</div><div><b>Vegan</b>non testé sur les animaux</div></div>
   </div>
   <div class="atl-stage" id="atlStage" aria-label="Tube 3D interactif" role="img">
-   <img class="fb" id="atlFb" src="img/b3d_tomato.webp" alt="">
+   <img class="fb" id="atlFb" src="img/b3d_tomato.webp?v=4" alt="">
    <span class="atl-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M4 12l3-3M4 12l3 3M20 12l-3-3M20 12l-3 3"/></svg>GLISSEZ POUR FAIRE TOURNER</span>
   </div>
  </div>
@@ -897,7 +897,7 @@ pick(0);
 
 /* Collection 3D (rendus Blender) */
 (()=>{const row=$('collRow');if(!row)return;
- row.innerHTML=S.map((s,i)=>`<button class="coll-it" type="button" style="transition-delay:${i*60}ms" data-add="${VID[s.k]}" data-name="Gloss 2 en 1 · ${s.m}" data-variant="Mat ${s.m} · Gloss ${s.g}" data-price="1999" data-img="img/tube_${s.k}.webp" aria-label="Ajouter ${s.m} et ${s.g} au panier"><img src="img/b3d_${s.k}.webp" alt="Rendu 3D du gloss ${s.m} et ${s.g}" loading="lazy" width="348" height="953"><span>${s.m}<small>&amp; ${s.g}</small></span></button>`).join('');
+ row.innerHTML=S.map((s,i)=>`<button class="coll-it" type="button" style="transition-delay:${i*60}ms" data-add="${VID[s.k]}" data-name="Gloss 2 en 1 · ${s.m}" data-variant="Mat ${s.m} · Gloss ${s.g}" data-price="1999" data-img="img/tube_${s.k}.webp" aria-label="Ajouter ${s.m} et ${s.g} au panier"><img src="img/b3d_${s.k}.webp?v=4" alt="Rendu 3D du gloss ${s.m} et ${s.g}" loading="lazy" width="348" height="953"><span>${s.m}<small>&amp; ${s.g}</small></span></button>`).join('');
  const c=$('collection3d');new IntersectionObserver(([e],o)=>{if(e.isIntersecting){c.classList.add('in');o.disconnect()}},{threshold:.15}).observe(c);
 })();
 
@@ -908,7 +908,7 @@ pick(0);
  function setDuo(i){cur3=i;const s=S[i];$('atlN').textContent=s.m+' & '+s.g;$('atlC').textContent=`MAT ${s.mc} · GLOSS ${s.gc}`;
   $('atlSw').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));stg.style.setProperty('--glow',s.cm+'66');
   Object.assign($('atlAdd').dataset,{add:VID[s.k],name:'Gloss 2 en 1 · '+s.m,variant:'Mat '+s.m+' · Gloss '+s.g,price:1999,img:'img/tube_'+s.k+'.webp'});$('atlL').href='produit.html?duo='+s.k;
-  $('atlFb').src='img/b3d_'+s.k+'.webp';if(api)api.color(s)}
+  $('atlFb').src='img/b3d_'+s.k+'.webp?v=4';if(api)api.color(s)}
  $('atlSw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setDuo(+b.dataset.i)});
  setDuo(0);
  function load(){const sc=document.createElement('script');sc.src='three.min.js';sc.onload=()=>{(document.fonts?document.fonts.load('700 64px Montserrat').then(()=>document.fonts.load('300 64px Montserrat')):Promise.resolve()).catch(()=>{}).then(()=>{try{api=build();api.color(S[cur3]);$('atlFb').style.display='none'}catch(e){console.warn(e)}})};document.head.appendChild(sc)}
@@ -1015,7 +1015,7 @@ pick(0);
 }
 </script>
 <script src="cart.js?v=3"></script>
-<script src="premium.js?v=2"></script>
+<script src="premium.js?v=3"></script>
 <script src="noel.js?v=3"></script>
 </body>
 </html>

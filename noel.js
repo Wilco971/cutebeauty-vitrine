@@ -1,0 +1,56 @@
+/* Décorations de Noël CUTE BEAUTY (rendus 3D Blender) */
+(function(){
+const d=document,rm=matchMedia('(prefers-reduced-motion:reduce)').matches,mob=innerWidth<760;
+const css=`
+.nx-hang{position:absolute;top:66px;z-index:4;pointer-events:none;transform-origin:50% 0;animation:nxSwing var(--sw,5s) ease-in-out var(--dl,0s) infinite alternate}
+.nx-hang i{display:block;width:1.5px;margin:0 auto;background:linear-gradient(#d9b46a,#a87b2e);height:var(--len,120px)}
+.nx-hang img{display:block;width:var(--sz,90px);height:auto;margin:-4px auto 0;filter:drop-shadow(0 14px 14px #3a0d1255)}
+@keyframes nxSwing{from{transform:rotate(calc(var(--a,4deg) * -1))}to{transform:rotate(var(--a,4deg))}}
+.nx-fl{position:absolute;pointer-events:none;z-index:3;filter:drop-shadow(0 10px 12px #3a0d1240);animation:nxFloat var(--d,7s) ease-in-out var(--dl,0s) infinite alternate}
+@keyframes nxFloat{from{transform:translateY(-8px) rotate(var(--r0,-6deg))}to{transform:translateY(10px) rotate(var(--r1,6deg))}}
+.nx-snow{position:fixed;inset:0;z-index:140;pointer-events:none}
+.nx-badge{display:inline-flex;align-items:center;gap:8px;background:#7a0f1c;color:#fff;border-radius:999px;padding:6px 14px 6px 8px;font:700 13px "DM Sans",sans-serif;margin-bottom:14px;box-shadow:0 8px 20px -10px #7a0f1caa}
+.nx-badge img{width:22px;height:22px}
+@media (prefers-reduced-motion:reduce){.nx-hang,.nx-fl{animation:none}}
+`;
+const st=d.createElement('style');st.textContent=css;d.head.appendChild(st);
+const IMG=n=>'img/noel_'+n+'.webp';
+function hang(parent,list){if(!parent)return;if(getComputedStyle(parent).position==='static')parent.style.position='relative';
+ list.forEach(o=>{const h=d.createElement('div');h.className='nx-hang';h.setAttribute('aria-hidden','true');h.style.cssText=`${o.side}:${o.x};--len:${o.len}px;--sz:${o.sz}px;--sw:${o.sw}s;--dl:${o.dl}s;--a:${o.a}deg`;
+  h.innerHTML=`<i></i><img src="${IMG(o.img)}" alt="" loading="lazy">`;parent.appendChild(h)})}
+function float(parent,list){if(!parent)return;if(getComputedStyle(parent).position==='static')parent.style.position='relative';
+ list.forEach(o=>{const im=d.createElement('img');im.className='nx-fl';im.src=IMG(o.img);im.alt='';im.loading='lazy';im.setAttribute('aria-hidden','true');
+  im.style.cssText=`${o.pos};width:${o.sz}px;--d:${o.d||7}s;--dl:${o.dl||0}s;--r0:${o.r0||-6}deg;--r1:${o.r1||6}deg`;parent.appendChild(im)})}
+const k=mob?.62:1;
+/* accueil : boules suspendues sur la photo d'ouverture */
+hang(d.getElementById('hero'),mob?[
+ {side:'left',x:'6%',len:70,sz:54,sw:4.6,dl:0,a:5,img:'bauble_red'},
+ {side:'left',x:'26%',len:30,sz:40,sw:5.2,dl:-1.4,a:6,img:'bauble_gold'}
+]:[
+ {side:'left',x:'7%',len:110,sz:96,sw:4.8,dl:0,a:4,img:'bauble_red'},
+ {side:'left',x:'17%',len:60,sz:66,sw:5.6,dl:-1.8,a:5,img:'bauble_gold'},
+ {side:'left',x:'27%',len:150,sz:80,sw:5.1,dl:-.9,a:4,img:'bauble_wine'},
+ {side:'left',x:'37%',len:80,sz:54,sw:6,dl:-2.4,a:6,img:'star'}
+]);
+/* coffret près du bouton Acheter */
+float(d.querySelector('.hcopy'),[{pos:mob?'right:4px;top:-86px':'right:-200px;bottom:-6px',sz:mob?60:110,d:6,img:'gift',r0:-8,r1:4}]);
+/* houx et étoile dans les sections */
+float(d.getElementById('collection3d'),[{pos:'left:3%;top:40px',sz:120*k,img:'holly',d:8},{pos:'right:4%;top:60px',sz:70*k,img:'star',d:6,dl:-2}]);
+float(d.getElementById('statement'),[{pos:'left:6%;bottom:12%',sz:80*k,img:'bauble_gold',d:7},{pos:'right:7%;bottom:18%',sz:70*k,img:'flake',d:9,r0:-30,r1:30}]);
+float(d.getElementById('quiz'),[{pos:'right:5%;top:40px',sz:110*k,img:'gift',d:7,r0:4,r1:-6}]);
+float(d.querySelector('.nl-in'),[{pos:'left:-26px;top:-30px',sz:90*k,img:'holly',d:8,r0:-14,r1:-4}]);
+float(d.getElementById('ft2'),[{pos:'right:6%;top:30px',sz:76*k,img:'bauble_red',d:6},{pos:'right:13%;top:90px',sz:52*k,img:'star',d:7,dl:-1}]);
+/* page produit */
+float(d.querySelector('.pdp .gal'),[{pos:'left:-24px;top:-20px',sz:mob?60:90,img:'holly',d:8,r0:-20,r1:-10}]);
+float(d.querySelector('.pdp .info'),[{pos:'right:0;top:-10px',sz:mob?50:70,img:'bauble_red',d:6}]);
+/* badge Noël dans l'ouverture */
+const kick=d.querySelector('.hcopy .kick');if(kick){const b=d.createElement('div');b.className='nx-badge';b.innerHTML=`<img src="${IMG('star')}" alt="">Collection de Noël · Trio −30 %`;kick.before(b)}
+/* neige légère */
+if(!rm){const c=d.createElement('canvas');c.className='nx-snow';c.setAttribute('aria-hidden','true');d.body.appendChild(c);const x=c.getContext('2d');let W,H,F=[];
+ const sz=()=>{const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0)};sz();addEventListener('resize',sz);
+ const n=mob?36:70;for(let i=0;i<n;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.4,s:.25+Math.random()*.7,w:Math.random()*6.3});
+ let vis=true;d.addEventListener('visibilitychange',()=>{vis=!d.hidden;if(vis)requestAnimationFrame(t)});
+ function t(){if(!vis)return;x.clearRect(0,0,W,H);for(const f of F){f.y+=f.s;f.w+=.012;f.x+=Math.sin(f.w)*.35;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}
+  x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fillStyle=`rgba(255,250,244,${.35+f.r/6})`;x.shadowColor='rgba(120,40,40,.25)';x.shadowBlur=2;x.fill()}requestAnimationFrame(t)}
+ requestAnimationFrame(t)}
+})();

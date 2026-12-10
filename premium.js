@@ -4,8 +4,8 @@ const d=document,rm=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=m
 const css=`
 .pm-intro{position:fixed;inset:0;z-index:200;background:#1a0508;display:grid;place-items:center;transition:clip-path 1s cubic-bezier(.76,0,.24,1) .1s;clip-path:inset(0 0 0 0)}
 .pm-intro.out{clip-path:inset(0 0 100% 0)}
-.pm-intro .lg{font:300 clamp(34px,7vw,84px)/1 Montserrat,"DM Sans",sans-serif;color:#fbf3ee;letter-spacing:.02em;overflow:hidden;display:flex;align-items:flex-end;gap:.15em}
-.pm-intro .lg b{font-weight:700;margin-right:.18em}.pm-intro .lg span{color:#e2c07a}
+.pm-intro .lg{font:300 clamp(34px,7vw,84px)/1 Montserrat,"DM Sans",sans-serif;color:#fbf3ee;letter-spacing:.02em;overflow:hidden;display:flex;align-items:flex-end;gap:0}
+.pm-intro .lg b{font-weight:700}.pm-intro .lg span{color:#e2c07a}
 .pm-intro .lg>*{display:inline-block;transform:translateY(110%);animation:pmUp .9s cubic-bezier(.2,.8,.2,1) forwards}.pm-intro .lg>*:nth-child(2){animation-delay:.12s}
 .pm-intro .ln{position:absolute;left:50%;bottom:22%;width:min(220px,40vw);height:1px;background:#f6ece433;translate:-50% 0;overflow:hidden}
 .pm-intro .ln i{display:block;height:100%;background:#e2c07a;transform-origin:left;transform:scaleX(0);animation:pmLn 1.1s .2s ease forwards}
@@ -27,7 +27,7 @@ const prog=()=>{const h=d.documentElement.scrollHeight-innerHeight;bar.style.tra
 let seen=false;try{seen=sessionStorage.getItem('cb_intro')==='1';sessionStorage.setItem('cb_intro','1')}catch(e){}
 if(!seen&&!rm&&d.body.dataset.intro!=='off'){
  const it=d.createElement('div');it.className='pm-intro';it.setAttribute('aria-hidden','true');
- it.innerHTML='<div class="lg"><b>CUTE</b> <span>BEAUTY</span></div><span class="tg">LA COLLECTION LÈVRES</span><div class="ln"><i></i></div>';
+ it.innerHTML='<div class="lg"><b>CUTE</b><span>BEAUTY</span></div><span class="tg">LA COLLECTION LÈVRES</span><div class="ln"><i></i></div>';
  d.body.appendChild(it);setTimeout(()=>it.classList.add('out'),1500);setTimeout(()=>it.remove(),2700);
 }
 /* curseur sur ordinateur */

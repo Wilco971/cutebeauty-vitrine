@@ -223,6 +223,13 @@ html.js .statement:not(.in) .lips button{transform:scale(0)}
 .pk-l{display:inline-block;margin-top:10px;font-weight:600;font-size:15px;color:#2a1517;text-underline-offset:4px}
 @keyframes pkIn{from{transform:translateY(30px) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
 @keyframes pkFade{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+@media(min-width:901px){
+ .pick{margin-top:24px}
+ .pk-tube,.pk-lip{height:clamp(190px,30svh,300px)}
+ .pk-skin{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);padding-top:14px}
+ .pk-skin img{aspect-ratio:auto;height:clamp(150px,24svh,250px);object-position:50% 40%}
+ .statement .lips{margin:18px 0 6px}
+}
 @media(max-width:900px){.pick{grid-template-columns:110px minmax(0,1fr) minmax(0,1fr)}.pk-info{grid-column:1/-1}.pk-tube,.pk-lip{height:220px}}
 @media(max-width:560px){.pick{grid-template-columns:90px minmax(0,1fr);padding:12px;gap:10px}.pk-tube{grid-row:span 2;height:auto;align-self:stretch}.pk-lip{height:140px}.statement .lips button{width:44px;height:44px}}
 
@@ -1092,6 +1099,6 @@ pick(0);
 </script>
 <script src="cart.js?v=3"></script>
 <script src="premium.js?v=3"></script>
-<script src="noel.js?v=4"></script>
+<script src="noel.js?v=5"></script>
 </body>
 </html>

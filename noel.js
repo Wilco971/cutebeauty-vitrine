@@ -12,11 +12,12 @@ const css=`
 .nx-garl{position:absolute;left:0;right:0;z-index:5;pointer-events:none;display:flex;justify-content:center;overflow:hidden}
 .nx-garl img{width:calc(100% / var(--n,3) + 4px);margin:0 -2px;height:auto;max-width:none;filter:drop-shadow(0 12px 14px #3a0d1240);transform-origin:50% 0;animation:nxGarl 6s ease-in-out infinite alternate}
 @keyframes nxGarl{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg) translateY(3px)}}
+.nx-pile{position:absolute;right:0;top:min(100svh,100%);width:0;height:0;z-index:5;pointer-events:none}.nx-pile img{position:absolute;max-width:none;height:auto;transform:rotate(var(--rot));filter:drop-shadow(0 18px 18px #3a0d1255);animation:nxPile 5s ease-in-out infinite alternate}@keyframes nxPile{to{transform:rotate(var(--rot)) translateY(-4px)}}
 .nx-br{position:absolute;pointer-events:none;z-index:4;filter:drop-shadow(0 12px 14px #3a0d1240);animation:nxBr 7s ease-in-out infinite alternate}
 @keyframes nxBr{from{transform:rotate(var(--r,0deg))}to{transform:rotate(calc(var(--r,0deg) + 1.5deg))}}
 .nx-badge{display:inline-flex;align-items:center;gap:8px;background:#7a0f1c;color:#fff;border-radius:999px;padding:6px 14px 6px 8px;font:700 13px "DM Sans",sans-serif;margin-bottom:14px;box-shadow:0 8px 20px -10px #7a0f1caa}
 .nx-badge img{width:22px;height:22px}
-@media (prefers-reduced-motion:reduce){.nx-hang,.nx-fl,.nx-garl img,.nx-br{animation:none}}
+@media (prefers-reduced-motion:reduce){.nx-hang,.nx-fl,.nx-garl img,.nx-br,.nx-pile img{animation:none}}
 `;
 const st=d.createElement('style');st.textContent=css;d.head.appendChild(st);
 const IMG=n=>'img/noel_'+n+'.webp?v=3';
@@ -38,7 +39,16 @@ hang(d.getElementById('hero'),mob?[
  {side:'left',x:'37%',len:80,sz:54,sw:6,dl:-2.4,a:6,img:'star'}
 ]);
 /* coffret près du bouton Acheter */
-float(d.querySelector('.hcopy'),[{pos:mob?'right:2px;top:-6px':'right:-250px;bottom:-30px',sz:mob?66:190,d:6,img:'gift',r0:-8,r1:4}]);
+/* pile de cadeaux à droite de l'ouverture */
+(()=>{const h=d.getElementById('hero');if(!h)return;if(getComputedStyle(h).position==='static')h.style.position='relative';
+ const P=mob?[
+  {img:'gift_wine',w:74,r:96,b:-8,z:1,rot:-6},{img:'gift',w:104,r:14,b:-14,z:2,rot:4},{img:'gift_red',w:82,r:-14,b:58,z:1,rot:8},{img:'gift_cream',w:56,r:104,b:-12,z:3,rot:-3}
+ ]:[
+  {img:'gift_wine',w:140,r:262,b:-14,z:1,rot:-7},{img:'gift_red',w:150,r:78,b:226,z:3,rot:6},{img:'gift',w:250,r:40,b:-24,z:2,rot:3},
+  {img:'gift_cream',w:112,r:222,b:-18,z:3,rot:-4},{img:'gift_red',w:96,r:-6,b:-14,z:3,rot:10}];
+ const box=d.createElement('div');box.className='nx-pile';if(mob)box.style.top='540px';box.setAttribute('aria-hidden','true');
+ box.innerHTML=P.map((g,i)=>`<img src="${IMG(g.img)}" alt="" style="right:${g.r}px;bottom:${g.b}px;width:${g.w}px;z-index:${g.z};--rot:${g.rot}deg;animation-delay:${-i*1.3}s">`).join('');
+ h.appendChild(box)})();
 /* houx et étoile dans les sections */
 float(d.getElementById('collection3d'),[{pos:'left:3%;top:40px',sz:120*k,img:'holly',d:8},{pos:'right:4%;top:60px',sz:70*k,img:'star',d:6,dl:-2}]);
 float(d.getElementById('statement'),[{pos:'left:6%;bottom:12%',sz:80*k,img:'bauble_gold',d:7},{pos:'right:7%;bottom:18%',sz:70*k,img:'flake',d:9,r0:-30,r1:30}]);

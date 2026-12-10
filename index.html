@@ -188,7 +188,7 @@ html.js .statement:not(.in) h2 span{transform:translateY(60%);opacity:0}
 .statement h2 span:nth-child(2){transition-delay:.12s}.statement h2 span:nth-child(3){transition-delay:.24s}.statement h2 span:nth-child(4){transition-delay:.36s}
 .statement h2 em{font-style:normal;color:var(--wine)}
 .statement p{color:var(--mute);font-size:18px;max-width:46ch;margin:26px auto 0}
-.statement .lips{display:flex;justify-content:center;gap:10px;margin-bottom:34px}
+.statement .lips{display:flex;justify-content:center;gap:10px;margin:26px 0 30px}
 .statement .lips i{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--m) 50%,var(--g) 50%);box-shadow:0 6px 16px -6px #0005;transition:transform .8s cubic-bezier(.3,1.4,.4,1)}
 .statement .lips button{width:52px;height:52px;border-radius:50%;border:3px solid #fbf3ee;padding:0;cursor:pointer;background:linear-gradient(135deg,var(--m) 50%,var(--g) 50%);box-shadow:0 6px 16px -6px #0005;transition:transform .8s cubic-bezier(.3,1.4,.4,1),box-shadow .25s}
 .statement .lips button:hover{transform:translateY(-4px) scale(1.06)}
@@ -204,6 +204,7 @@ html.js .statement:not(.in) .lips button{transform:scale(0)}
 .pk-info{padding:6px 10px}
 .pk-sw{display:none}
 @media(max-width:900px){
+ .statement .lips{display:none}
  .pk-sw{grid-column:1/-1;display:flex;align-items:center;gap:6px;margin:0 0 2px}
  .pk-sw .row{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:6px 4px;flex:1}.pk-sw .row::-webkit-scrollbar{display:none}
  .pk-sw .row button{flex:none;width:40px;height:40px;border-radius:50%;border:3px solid #fff;padding:0;cursor:pointer;scroll-snap-align:center;background:linear-gradient(135deg,var(--m) 50%,var(--g) 50%);box-shadow:0 0 0 1px #eadfd8}
@@ -327,9 +328,9 @@ header.lite{color:#2a1517}header.lite .logo span{color:#a87b2e}
 </section>
 <section class="statement" id="statement">
  <svg class="drips" id="drips" aria-hidden="true"></svg>
- <div class="lips" id="lips" role="group" aria-label="Choisir un duo de teintes"></div>
  <h2><span>Un</span> <span>tube.</span><br><span>Deux</span> <span><em>humeurs.</em></span></h2>
  <p>Dix duos pensés pour toutes les carnations, du nude doré au rouge des grands soirs. Touchez une couleur pour la découvrir.</p>
+ <div class="lips" id="lips" role="group" aria-label="Choisir un duo de teintes"></div>
  <div class="pick" id="pick">
   <div class="pk-sw"><button type="button" class="ar" id="pkPrev" aria-label="Teinte précédente">←</button><div class="row" id="pkRow" role="group" aria-label="Changer de teinte"></div><button type="button" class="ar" id="pkNext" aria-label="Teinte suivante">→</button></div>
   <div class="pk-tube"><img id="pkT" alt=""></div>

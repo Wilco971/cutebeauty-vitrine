@@ -188,6 +188,7 @@ html.js .statement:not(.in) h2 span{transform:translateY(60%);opacity:0}
 .statement h2 span:nth-child(2){transition-delay:.12s}.statement h2 span:nth-child(3){transition-delay:.24s}.statement h2 span:nth-child(4){transition-delay:.36s}
 .statement h2 em{font-style:normal;color:var(--wine)}
 .statement p{color:var(--mute);font-size:18px;max-width:46ch;margin:26px auto 0}
+.statement .lips[hidden]{display:none!important}
 .statement .lips{display:flex;justify-content:center;gap:10px;margin-bottom:34px}
 .statement .lips i{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--m) 50%,var(--g) 50%);box-shadow:0 6px 16px -6px #0005;transition:transform .8s cubic-bezier(.3,1.4,.4,1)}
 .statement .lips button{width:52px;height:52px;border-radius:50%;border:3px solid #fbf3ee;padding:0;cursor:pointer;background:linear-gradient(135deg,var(--m) 50%,var(--g) 50%);box-shadow:0 6px 16px -6px #0005;transition:transform .8s cubic-bezier(.3,1.4,.4,1),box-shadow .25s}
@@ -327,7 +328,7 @@ header.lite{color:#2a1517}header.lite .logo span{color:#a87b2e}
 </section>
 <section class="statement" id="statement">
  <svg class="drips" id="drips" aria-hidden="true"></svg>
- <div class="lips" id="lips" role="group" aria-label="Choisir un duo de teintes"></div>
+ <div class="lips" id="lips" hidden></div>
  <h2><span>Un</span> <span>tube.</span><br><span>Deux</span> <span><em>humeurs.</em></span></h2>
  <p>Dix duos pensés pour toutes les carnations, du nude doré au rouge des grands soirs. Touchez une couleur pour la découvrir.</p>
  <div class="pick" id="pick">

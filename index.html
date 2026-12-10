@@ -66,7 +66,7 @@ header.on{background:#fbf7f4ee;backdrop-filter:blur(10px);color:var(--ink);box-s
 </style>
 <header id="hd"><div class="wrap hd">
   <a class="logo" href="#haut" aria-label="CUTE BEAUTY, accueil"><b>CUTE</b><span>BEAUTY</span></a>
-  <nav aria-label="Navigation principale"><a href="#story">Les duos</a><a href="#collection3d">Collection</a><a href="#atelier">3D</a><a href="#quiz">Mon duo</a><a href="#marque">La marque</a><a href="#baume">Le baume</a></nav>
+  <nav aria-label="Navigation principale"><a href="#story">Les duos</a><a href="#offres">Offres Noël</a><a href="#collection3d">Collection</a><a href="#atelier">3D</a><a href="#quiz">Mon duo</a><a href="#marque">La marque</a><a href="#baume">Le baume</a></nav>
   <div class="hda"><a class="btn" href="produit.html">Acheter</a><button class="cb-cart" type="button" data-cart-open aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cb-n">0</span></button></div>
 </div></header>
 
@@ -356,6 +356,81 @@ html.js .coll:not(.in) .coll-it{opacity:0;transform:translateY(60px)}
 .coll-note{text-align:center;font-size:13px;color:var(--mute);margin:26px 18px 0}
 @media(max-width:700px){.coll-row{justify-content:flex-start}.coll-it{flex-basis:92px}}
 </style>
+<section class="ofr" id="offres" aria-labelledby="ofrT">
+ <div class="ofA">
+  <img class="ofA-bg" src="img/offre_A.webp" alt="" aria-hidden="true">
+  <div class="ofA-tx">
+   <span class="ofPill">Offre de Noël</span>
+   <h2 id="ofrT">Trio des fêtes<br><em>3 gloss 2 en 1</em></h2>
+   <p class="ofA-p">Trois duos mat &amp; brillant, teintes au choix.</p>
+   <p class="ofPrice"><b>41,79 €</b><s>59,97 €</s><span>−30 %</span></p>
+   <a class="btn" href="produit.html">Composer mon trio</a>
+  </div>
+ </div>
+ <div class="ofB">
+  <div class="ofB-sc" aria-hidden="true">
+   <i class="bk"></i>
+   <img class="ofB-dec" src="img/offre_A.webp" alt="">
+   <img class="ofB-trio" src="img/offre_trio.webp" alt="">
+  </div>
+  <div class="ofB-tx">
+   <span class="ofLive"><i></i>En ce moment</span>
+   <p class="ofB-k">🎄 Édition limitée 🎁</p>
+   <p class="ofB-h"><span>Offres de</span> <b>Noël</b></p>
+   <p class="ofB-tag">Trio des fêtes −30 %</p>
+   <p class="ofB-s">Le duo 19,99 € · Le baume 19,90 € · Le trio 41,79 € au lieu de 59,97 €</p>
+   <p class="ofB-e">Fin de l'offre dans</p>
+   <div class="ofCd" id="ofCd" role="timer" aria-label="Temps restant avant la fin de l'offre"><div><b id="ofD">--</b><small>Jours</small></div><i>:</i><div><b id="ofH">--</b><small>H</small></div><i>:</i><div><b id="ofM">--</b><small>Min</small></div><i>:</i><div><b id="ofS" class="r">--</b><small>Sec</small></div></div>
+   <div class="ofB-cta"><a class="btn ofB-btn" href="produit.html">J'en profite</a><button class="ofB-l" type="button" data-add="53191492010347" data-name="Baume curcuma &amp; citron" data-variant="8 g" data-price="1990" data-img="img/baume.webp">Ajouter le baume · 19,90 €</button></div>
+  </div>
+ </div>
+</section>
+<style>
+.ofr{max-width:1240px;margin:0 auto;padding:80px 24px 40px;display:grid;gap:28px}
+.ofA{position:relative;overflow:hidden;border-radius:28px;aspect-ratio:1200/525;background:radial-gradient(120% 90% at 55% 40%,#fbf4ee,#efe1d6);display:flex;align-items:center;box-shadow:0 30px 60px -40px #5a1a1a66}
+.ofA-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;pointer-events:none}
+.ofA-tx{position:absolute;z-index:2;left:49%;top:50%;transform:translate(-50%,-50%);width:min(400px,34%);text-align:center}
+.ofPill{display:inline-block;background:var(--wine);color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:9px 22px;border-radius:999px}
+.ofA h2{margin:16px 0 8px;color:#4a0f17;font-size:clamp(30px,3.6vw,50px)}
+.ofA-p{color:#6b4a45;margin:0 0 14px}
+.ofPrice{display:flex;justify-content:center;align-items:baseline;gap:12px;margin:0 0 22px;font-size:18px}
+.ofPrice b{font-size:34px;color:var(--wine)}.ofPrice s{color:#8f7671}.ofPrice span{background:#c9973f;color:#fff;font-weight:800;font-size:13px;padding:4px 9px;border-radius:6px}
+.ofA-trio{position:absolute;z-index:1;right:35%;bottom:-6px;height:66%;width:auto;filter:drop-shadow(0 14px 18px #4a141433);transform:rotate(-4deg)}
+.ofB{position:relative;overflow:hidden;border-radius:28px;background:#160c0a;color:#fff;box-shadow:0 30px 60px -36px #000a}
+.ofB-sc{position:relative;height:420px;background:radial-gradient(70% 90% at 50% 100%,#6b3a1d,#2a140c 60%,#160c0a);overflow:hidden}
+.ofB-sc .bk{position:absolute;inset:0;background:radial-gradient(circle at 12% 30%,#ffcf7a55 0 3px,transparent 14px),radial-gradient(circle at 25% 60%,#ffcf7a44 0 4px,transparent 18px),radial-gradient(circle at 78% 25%,#ffcf7a55 0 3px,transparent 16px),radial-gradient(circle at 90% 55%,#ff8a7a44 0 5px,transparent 20px),radial-gradient(circle at 62% 18%,#ffcf7a33 0 6px,transparent 24px),radial-gradient(circle at 40% 22%,#fff1c233 0 4px,transparent 20px);filter:blur(1px);animation:ofTw 4s ease-in-out infinite alternate}
+@keyframes ofTw{to{opacity:.55}}
+.ofB-sc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(#160c0a00,#160c0a)}
+.ofB-dec{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.ofB-trio{position:absolute;left:44%;bottom:6px;height:280px;transform:translateX(-50%);filter:drop-shadow(0 20px 24px #000a)}
+.ofB-tx{position:relative;text-align:center;padding:6px 24px 44px;margin-top:-30px}
+.ofLive{display:inline-flex;align-items:center;gap:10px;background:#d4262d;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:14px;padding:9px 20px;border-radius:999px;box-shadow:0 0 30px #d4262d77}
+.ofLive i{width:9px;height:9px;border-radius:50%;background:#fff;animation:ofP 1.2s infinite}@keyframes ofP{50%{opacity:.25}}
+.ofB-k{margin:16px 0 4px;letter-spacing:.24em;font-weight:700;font-size:14px;text-transform:uppercase}
+.ofB-h{margin:0;font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:clamp(46px,8vw,96px);line-height:1}.ofB-h span{background:linear-gradient(#fff,#b9b0ad);-webkit-background-clip:text;background-clip:text;color:transparent}.ofB-h b{font-weight:400;color:#e2262d}
+.ofB-tag{display:inline-block;margin:16px 0 12px;background:#d4262d;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:10px 22px;transform:rotate(-3deg);box-shadow:0 10px 30px -10px #d4262daa}
+.ofB-s{margin:0 auto 22px;max-width:640px;color:#e8dcd6}
+.ofB-e{margin:0 0 8px;letter-spacing:.24em;font-weight:800;font-size:14px;text-transform:uppercase}
+.ofCd{display:flex;justify-content:center;align-items:flex-start;gap:10px}.ofCd div{display:grid;min-width:64px}.ofCd b{font-size:clamp(38px,5vw,56px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}.ofCd b.r{color:#e2262d}.ofCd small{letter-spacing:.18em;font-weight:700;color:#bba9a3;text-transform:uppercase;font-size:12px}.ofCd i{color:#e2262d;font-size:34px;font-style:normal;margin-top:6px}
+.ofB-cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:26px}.ofB-btn{background:#fff;color:var(--wine)}
+.ofB-l{min-height:54px;padding:0 24px;border-radius:999px;border:1px solid #fff6;background:none;color:#fff;font:inherit;font-weight:700;cursor:pointer}.ofB-l:hover{background:#ffffff14}
+@media (max-width:860px){
+ .ofr{padding:56px 14px 24px}
+ .ofA{flex-direction:column;aspect-ratio:auto;padding:0 0 30px}
+ .ofA-bg{position:relative;height:230px;object-position:100% 30%;order:-1}
+ .ofA-trio{right:6%;bottom:auto;top:70px;height:170px}
+ .ofA-tx{position:relative;left:auto;top:auto;transform:none;width:auto;margin:-10px 0 0;padding:0 20px}
+ .ofB-sc{height:240px}.ofB-trio{height:180px;left:40%}.ofB-dec{object-position:62% 30%}
+}
+@media (prefers-reduced-motion:reduce){.ofB-sc .bk,.ofLive i{animation:none}}
+</style>
+<script>
+(()=>{const E=new Date(2026,11,24,23,59,59),p=n=>String(n).padStart(2,'0'),g=id=>document.getElementById(id);
+function t(){const d=Math.max(0,E-new Date()),s=Math.floor(d/1e3);if(!d){g('ofCd').closest('.ofB').querySelector('.ofB-e').textContent="L'offre est terminée";g('ofCd').hidden=true;return}
+g('ofD').textContent=p(Math.floor(s/86400));g('ofH').textContent=p(Math.floor(s%86400/3600));g('ofM').textContent=p(Math.floor(s%3600/60));g('ofS').textContent=p(s%60)}
+t();setInterval(t,1000)})();
+</script>
+
 <section class="coll" id="collection3d" aria-labelledby="c3T">
  <div class="hd3"><div><p class="kick">La collection</p><h2 id="c3T">Dix duos. <em>Un même éclat.</em></h2></div><p class="lead" style="margin:0">Touchez un tube pour l'ajouter au panier.</p></div>
  <div class="coll-row" id="collRow"></div>

@@ -9,9 +9,14 @@ const css=`
 .nx-fl{position:absolute;pointer-events:none;z-index:3;filter:drop-shadow(0 10px 12px #3a0d1240);animation:nxFloat var(--d,7s) ease-in-out var(--dl,0s) infinite alternate}
 @keyframes nxFloat{from{transform:translateY(-8px) rotate(var(--r0,-6deg))}to{transform:translateY(10px) rotate(var(--r1,6deg))}}
 .nx-snow{position:fixed;inset:0;z-index:140;pointer-events:none}
+.nx-garl{position:absolute;left:0;right:0;z-index:5;pointer-events:none;display:flex;justify-content:center;overflow:hidden}
+.nx-garl img{width:calc(100% / var(--n,3) + 4px);margin:0 -2px;height:auto;max-width:none;filter:drop-shadow(0 12px 14px #3a0d1240);transform-origin:50% 0;animation:nxGarl 6s ease-in-out infinite alternate}
+@keyframes nxGarl{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg) translateY(3px)}}
+.nx-br{position:absolute;pointer-events:none;z-index:4;filter:drop-shadow(0 12px 14px #3a0d1240);animation:nxBr 7s ease-in-out infinite alternate}
+@keyframes nxBr{from{transform:rotate(var(--r,0deg))}to{transform:rotate(calc(var(--r,0deg) + 2deg))}}
 .nx-badge{display:inline-flex;align-items:center;gap:8px;background:#7a0f1c;color:#fff;border-radius:999px;padding:6px 14px 6px 8px;font:700 13px "DM Sans",sans-serif;margin-bottom:14px;box-shadow:0 8px 20px -10px #7a0f1caa}
 .nx-badge img{width:22px;height:22px}
-@media (prefers-reduced-motion:reduce){.nx-hang,.nx-fl{animation:none}}
+@media (prefers-reduced-motion:reduce){.nx-hang,.nx-fl,.nx-garl img,.nx-br{animation:none}}
 `;
 const st=d.createElement('style');st.textContent=css;d.head.appendChild(st);
 const IMG=n=>'img/noel_'+n+'.webp';
@@ -43,6 +48,18 @@ float(d.getElementById('ft2'),[{pos:'right:6%;top:30px',sz:76*k,img:'bauble_red'
 /* page produit */
 float(d.querySelector('.pdp .gal'),[{pos:'left:-24px;top:-20px',sz:mob?60:90,img:'holly',d:8,r0:-20,r1:-10}]);
 float(d.querySelector('.pdp .info'),[{pos:'right:0;top:-10px',sz:mob?50:70,img:'bauble_red',d:6}]);
+/* guirlandes de sapin */
+function garl(parent,top){if(!parent)return;if(getComputedStyle(parent).position==='static')parent.style.position='relative';const g=d.createElement('div');g.className='nx-garl';g.setAttribute('aria-hidden','true');g.style.top=top;const n=mob?2:3;g.style.setProperty('--n',n);g.innerHTML=Array.from({length:n},(_,i)=>`<img src="${IMG('garland')}" alt="" loading="lazy" style="animation-delay:${-i*1.7}s">`).join('');parent.appendChild(g);const p=parseFloat(getComputedStyle(parent).paddingTop)||0;parent.style.paddingTop=(p+(mob?50:80))+'px'}
+garl(d.getElementById('collection3d'),'-4px');
+garl(d.querySelector('.nl'),'-6px');
+garl(d.getElementById('ft2'),'-6px');
+
+/* branches de sapin */
+function branch(parent,pos,w,r,flip){if(!parent)return;if(getComputedStyle(parent).position==='static')parent.style.position='relative';const im=d.createElement('img');im.className='nx-br';im.src=IMG('branch');im.alt='';im.loading='lazy';im.setAttribute('aria-hidden','true');im.style.cssText=`${pos};width:${w}px;--r:${r}deg;${flip?'scale:-1 1;':''}`;parent.appendChild(im)}
+branch(d.getElementById('hero'),mob?'right:-60px;top:62px':'right:-70px;bottom:-20px',mob?160:320,8,true);
+branch(d.getElementById('quiz'),'left:-50px;bottom:20px',mob?180:300,6,false);
+branch(d.getElementById('atelier'),'right:-60px;top:20px',mob?160:280,-10,true);
+branch(d.getElementById('baume'),'left:-50px;top:30px',mob?160:260,10,false);
 /* badge Noël dans l'ouverture */
 const kick=d.querySelector('.hcopy .kick');if(kick){const b=d.createElement('div');b.className='nx-badge';b.innerHTML=`<img src="${IMG('star')}" alt="">Collection de Noël · Trio −30 %`;kick.before(b)}
 /* neige légère */

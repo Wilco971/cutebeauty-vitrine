@@ -395,7 +395,7 @@ html.js .coll:not(.in) .coll-it{opacity:0;transform:translateY(60px)}
    <div class="atl-feat"><div><b>2 finis</b>mat et gloss</div><div><b>Jusqu'à 6 h</b>de tenue</div><div><b>Vegan</b>non testé sur les animaux</div></div>
   </div>
   <div class="atl-stage" id="atlStage" aria-label="Tube 3D interactif" role="img">
-   <img class="fb" id="atlFb" src="img/b3d_tomato.webp?v=4" alt="">
+   <img class="fb" id="atlFb" src="img/b3d_tomato.webp?v=5" alt="">
    <span class="atl-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M4 12l3-3M4 12l3 3M20 12l-3-3M20 12l-3 3"/></svg>GLISSEZ POUR FAIRE TOURNER</span>
   </div>
  </div>
@@ -758,14 +758,14 @@ const S=[
  {k:'dusted',m:'Bombay Brown',g:'Dusted Clay',mc:'YG24',gc:'CC06',b1:'#6b2c1b',b2:'#b2603f',ink:'#fff3ea',w:['BOMBAY','BROWN'],wc:'rgba(255,255,255,.16)',cm:'#a54f38',cg:'#c97a5c',t:'Épicée,<br>assumée.',d:'Un brun cannelle profond, au fini chaud, qui a du caractère.',c:['Brun','Épicé','Caractère']},
  {k:'holly',m:'Holly Berry',g:'Fiery Red',mc:'YG10',gc:'CC05',b1:'#7e1a2f',b2:'#c84d5d',ink:'#fff',w:['HOLLY','BERRY'],wc:'rgba(255,255,255,.2)',cm:'#b13143',cg:'#d84a50',t:'Rouge baie,<br>cœur tendre.',d:'Un rouge framboise, romantique et lumineux.',c:['Framboise','Romantique','Lumineux']},
  {k:'molten',m:'Molten Lava',g:'Bossa Nova',mc:'YG02',gc:'CC19',b1:'#4f080b',b2:'#a8191c',ink:'#fff',w:['MOLTEN','LAVA'],wc:'rgba(255,255,255,.14)',cm:'#c21e21',cg:'#b82326',t:'Le rouge<br>qui brûle.',d:'Un rouge intense, profond comme la braise.',c:['Rouge profond','Intense','Glamour']}];
-const GEO={"golden": [34.09, 63.65, 209, 1150], "ginger": [34.09, 63.65, 210, 1150], "peach": [34.09, 63.65, 210, 1150], "dusted": [34.09, 63.65, 210, 1150], "rosewood": [34.09, 63.65, 210, 1150], "fushia": [34.09, 63.65, 210, 1150], "holly": [34.09, 63.65, 210, 1150], "poinsettia": [34.09, 63.65, 210, 1150], "molten": [34.09, 63.65, 210, 1150], "tomato": [34.09, 63.65, 209, 1150]};
+const GEO={"golden": [32.69, 65.07, 208, 1254], "ginger": [31.02, 64.07, 178, 1074], "peach": [31.27, 64.16, 192, 1152], "dusted": [31.41, 64.29, 195, 1159], "rosewood": [32.67, 67.21, 218, 1184], "fushia": [33.57, 66.3, 220, 1274], "holly": [30.9, 64.14, 186, 1134], "poinsettia": [31.12, 64.07, 192, 1123], "molten": [30.86, 64.01, 187, 1101], "tomato": [30.96, 64.17, 186, 1132]};
 const VID={dusted:'53191346848107',golden:'53191346880875',ginger:'53191346618731',peach:'53191346651499',rosewood:'53191346684267',fushia:'53191346913643',holly:'53191346815339',poinsettia:'53191346782571',molten:'53191346749803',tomato:'53191346717035'};
 let openT;const N=S.length, story=$('story'), stage=$('stage'), wipe=$('wipe'), sbg=$('sbg'), root=document.documentElement;
 const pad=n=>String(n).padStart(2,'0');
 $('bars').innerHTML=S.map(()=>'<i></i>').join('');
 $('pkRow').innerHTML=S.map((s,i)=>`<button type="button" style="--m:${s.cm};--g:${s.cg}" aria-pressed="${i===0}" aria-label="${s.m} et ${s.g}" data-i="${i}"></button>`).join('');
 $('lips').innerHTML=S.map((s,i)=>`<button type="button" style="--m:${s.cm};--g:${s.cg}" aria-pressed="${i===0}" aria-label="${s.m} et ${s.g}" title="${s.m} / ${s.g}" data-i="${i}"></button>`).join('');
-const preload=S.map(s=>{const i=new Image();i.src='img/s3d_'+s.k+'.webp';return i});
+const preload=S.map(s=>{const i=new Image();i.src='img/s3d_'+s.k+'.webp?v=2';return i});
 function rnd(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
 function colors(el,s){el.style.setProperty('--b1',s.b1);el.style.setProperty('--b2',s.b2);if(el===sbg)stage.style.setProperty('--b1',s.b1)}
 function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const t=f<0?0:255,p=Math.abs(f);r=Math.round((t-r)*p+r);g=Math.round((t-g)*p+g);b=Math.round((t-b)*p+b);return`rgb(${r},${g},${b})`}
@@ -782,7 +782,7 @@ function particles(s,i){
   else if(ty==='dg')inner=`<i class="drop" style="width:${sz}px;height:${sz*1.1}px;background:radial-gradient(circle at 30% 26%,#fff 0 7%,${shade(s.cg,.35)} 16%,${s.cg} 52%,${shade(s.cg,-.45)});box-shadow:inset -5px -8px 12px #0004,0 10px 20px -10px #0006"></i>`;
   else if(ty==='fl')inner=`<i style="width:${sz}px;height:${sz*.8}px;background:linear-gradient(135deg,#8a6527,#fbe6a8 45%,#c9973f 70%,#7a5a22);clip-path:polygon(12% 0,100% 18%,84% 100%,0 72%)"></i>`;
   else if(ty==='sp')inner=`<i><svg width="${sz}" height="${sz}" viewBox="0 0 20 20"><path d="M10 0C11 7 13 9 20 10 13 11 11 13 10 20 9 13 7 11 0 10 7 9 9 7 10 0Z" fill="#fff8e0"/></svg></i>`;
-  else inner=`<i><img src="img/s3d_${s.k}.webp" alt="" style="height:${sz*3.2}px;width:auto"></i>`;
+  else inner=`<i><img src="img/s3d_${s.k}.webp?v=2" alt="" style="height:${sz*3.2}px;width:auto"></i>`;
   const el=`<div class="pt" data-x="${x}" data-y="${y}" data-r="${rot}" style="opacity:0;transform:translate(${W/2}px,${H/2}px) scale(.2);filter:${bl?`blur(${bl.toFixed(1)}px)`:'none'};--d:${(4+R()*5).toFixed(1)}s;--dl:${(-R()*5).toFixed(1)}s;--fx:${Math.round(R()*24-12)}px;--fy:${Math.round(-10-R()*22)}px;--fr:${Math.round(R()*30-15)}deg">${inner}</div>`;
   (depth==='f'?front:back).push(el);
  }
@@ -794,7 +794,7 @@ function fill(i){
  const s=S[i];
  stage.style.setProperty('--sink',s.ink);stage.style.setProperty('--sword',s.wc);root.style.setProperty('--hink',s.ink);
  $('w1').textContent=s.w[0];$('w2').textContent=s.w[1];
- const G=GEO[s.k],tb=$('tb'),pr=$('prod');tb.querySelectorAll('img').forEach(im=>im.src='img/s3d_'+s.k+'.webp');$('tube').alt='Gloss 2 en 1 '+s.m+' et '+s.g;
+ const G=GEO[s.k],tb=$('tb'),pr=$('prod');tb.querySelectorAll('img').forEach(im=>im.src='img/s3d_'+s.k+'.webp?v=2');$('tube').alt='Gloss 2 en 1 '+s.m+' et '+s.g;
  pr.style.aspectRatio=G[2]+'/'+G[3];tb.style.setProperty('--ya',G[0]+'%');tb.style.setProperty('--yb',G[1]+'%');tb.style.setProperty('--cm',s.cm);tb.style.setProperty('--cg',s.cg);
  clearTimeout(openT);
  $('eyb').textContent=`DUO ${pad(i+1)} / ${N} · ${s.m.toUpperCase()}`;
@@ -860,7 +860,7 @@ let pkCur=0;
 function pick(i,anim){const s=S[i],pk=$('pick');pk.style.setProperty('--c',s.cm);
  ['pkT','pkM','pkG','pkS'].forEach(id=>{const im=$(id),n=im.cloneNode();im.replaceWith(n)});
  $('pkS').src=SK[s.k];$('pkS').alt='Simulation des teintes '+s.m+' (mat) et '+s.g+' (gloss) sur peau claire, mate et foncée';
- $('pkT').src='img/s3d_'+s.k+'.webp';$('pkT').alt='Le tube '+s.m+' et '+s.g;
+ $('pkT').src='img/s3d_'+s.k+'.webp?v=2';$('pkT').alt='Le tube '+s.m+' et '+s.g;
  $('pkM').src=lip('lm',s.k);$('pkM').alt='Lèvres en '+s.m+', fini mat';$('pkMn').textContent=s.m+' · '+s.mc;
  $('pkG').src=lip('lg',s.k);$('pkG').alt='Lèvres en '+s.g+', fini gloss';$('pkGn').textContent=s.g+' · '+s.gc;
  $('pkN').textContent=`DUO ${pad(i+1)} / ${N}`;$('pkTi').textContent=s.m+' & '+s.g;$('pkD').textContent=s.d;
@@ -897,7 +897,7 @@ pick(0);
 
 /* Collection 3D (rendus Blender) */
 (()=>{const row=$('collRow');if(!row)return;
- row.innerHTML=S.map((s,i)=>`<button class="coll-it" type="button" style="transition-delay:${i*60}ms" data-add="${VID[s.k]}" data-name="Gloss 2 en 1 · ${s.m}" data-variant="Mat ${s.m} · Gloss ${s.g}" data-price="1999" data-img="img/tube_${s.k}.webp" aria-label="Ajouter ${s.m} et ${s.g} au panier"><img src="img/b3d_${s.k}.webp?v=4" alt="Rendu 3D du gloss ${s.m} et ${s.g}" loading="lazy" width="348" height="953"><span>${s.m}<small>&amp; ${s.g}</small></span></button>`).join('');
+ row.innerHTML=S.map((s,i)=>`<button class="coll-it" type="button" style="transition-delay:${i*60}ms" data-add="${VID[s.k]}" data-name="Gloss 2 en 1 · ${s.m}" data-variant="Mat ${s.m} · Gloss ${s.g}" data-price="1999" data-img="img/tube_${s.k}.webp" aria-label="Ajouter ${s.m} et ${s.g} au panier"><img src="img/b3d_${s.k}.webp?v=5" alt="Rendu 3D du gloss ${s.m} et ${s.g}" loading="lazy" width="348" height="953"><span>${s.m}<small>&amp; ${s.g}</small></span></button>`).join('');
  const c=$('collection3d');new IntersectionObserver(([e],o)=>{if(e.isIntersecting){c.classList.add('in');o.disconnect()}},{threshold:.15}).observe(c);
 })();
 
@@ -908,7 +908,7 @@ pick(0);
  function setDuo(i){cur3=i;const s=S[i];$('atlN').textContent=s.m+' & '+s.g;$('atlC').textContent=`MAT ${s.mc} · GLOSS ${s.gc}`;
   $('atlSw').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));stg.style.setProperty('--glow',s.cm+'66');
   Object.assign($('atlAdd').dataset,{add:VID[s.k],name:'Gloss 2 en 1 · '+s.m,variant:'Mat '+s.m+' · Gloss '+s.g,price:1999,img:'img/tube_'+s.k+'.webp'});$('atlL').href='produit.html?duo='+s.k;
-  $('atlFb').src='img/b3d_'+s.k+'.webp?v=4';if(api)api.color(s)}
+  $('atlFb').src='img/b3d_'+s.k+'.webp?v=5';if(api)api.color(s)}
  $('atlSw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setDuo(+b.dataset.i)});
  setDuo(0);
  function load(){const sc=document.createElement('script');sc.src='three.min.js';sc.onload=()=>{(document.fonts?document.fonts.load('700 64px Montserrat').then(()=>document.fonts.load('300 64px Montserrat')):Promise.resolve()).catch(()=>{}).then(()=>{try{api=build();api.color(S[cur3]);$('atlFb').style.display='none'}catch(e){console.warn(e)}})};document.head.appendChild(sc)}
@@ -1002,7 +1002,7 @@ pick(0);
  function q2(){qz.innerHTML=`<div class="qz-top"><button class="qz-back" type="button" data-back>← Retour</button><span class="qz-bar"><i style="width:100%"></i></span></div><h3>Quel effet recherchez-vous ?</h3>${opts(Q2,2)}`}
  function res(keys,alt){const s=S[K[keys[0]]],o=S[K[keys[1]]];qz.style.setProperty('--c',s.cm);
   qz.innerHTML=`<div class="qz-top"><span class="qz-step">NOTRE SUGGESTION</span><button class="qz-back" type="button" data-restart>Recommencer</button></div>
-  <div class="qz-res" style="--c:${s.cm}"><div class="qt"><img src="img/s3d_${s.k}.webp" alt="Le tube ${s.m} et ${s.g}"></div><div class="ql"><img src="img/lm_${s.k}.webp" alt="Lèvres en ${s.m}"></div>
+  <div class="qz-res" style="--c:${s.cm}"><div class="qt"><img src="img/s3d_${s.k}.webp?v=2" alt="Le tube ${s.m} et ${s.g}"></div><div class="ql"><img src="img/lm_${s.k}.webp" alt="Lèvres en ${s.m}"></div>
   <div><p class="qz-step">${s.mc} MAT · ${s.gc} GLOSS</p><h4>${s.m} &amp; ${s.g}</h4><p>${s.d}</p><button class="btn" type="button" data-add="${VID[s.k]}" data-name="Gloss 2 en 1 · ${s.m}" data-variant="Mat ${s.m} · Gloss ${s.g}" data-price="1999" data-img="img/tube_${s.k}.webp">Ajouter au panier · 19,99 €</button>
   <p class="qz-alt">Vous hésitez ? Découvrez aussi <button type="button" data-alt="${o.k}">${o.m} &amp; ${o.g}</button>.</p></div></div>
   <p class="qz-note">Une suggestion indicative pour vous guider : chaque duo se porte sur toutes les carnations.</p>`}

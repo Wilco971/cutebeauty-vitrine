@@ -42,11 +42,11 @@ hang(d.getElementById('hero'),mob?[
 /* pile de cadeaux à droite de l'ouverture */
 (()=>{const h=d.getElementById('hero');if(!h)return;if(getComputedStyle(h).position==='static')h.style.position='relative';
  const P=mob?[
-  {img:'gift_wine',w:74,r:96,b:-8,z:1,rot:-6},{img:'gift',w:104,r:14,b:-14,z:2,rot:4},{img:'gift_red',w:82,r:-14,b:58,z:1,rot:8},{img:'gift_cream',w:56,r:104,b:-12,z:3,rot:-3}
+  {img:'gift_wine',w:48,r:64,b:-6,z:1,rot:-6},{img:'gift',w:70,r:8,b:-8,z:2,rot:4},{img:'gift_cream',w:38,r:70,b:-8,z:3,rot:-3}
  ]:[
-  {img:'gift_wine',w:140,r:262,b:-14,z:1,rot:-7},{img:'gift_red',w:150,r:78,b:226,z:3,rot:6},{img:'gift',w:250,r:40,b:-24,z:2,rot:3},
-  {img:'gift_cream',w:112,r:222,b:-18,z:3,rot:-4},{img:'gift_red',w:96,r:-6,b:-14,z:3,rot:10}];
- const box=d.createElement('div');box.className='nx-pile';if(mob)box.style.top='540px';box.setAttribute('aria-hidden','true');
+  {img:'gift_wine',w:92,r:178,b:-12,z:1,rot:-7},{img:'gift',w:150,r:34,b:-16,z:2,rot:3},{img:'gift_red',w:82,r:66,b:132,z:3,rot:6},
+  {img:'gift_cream',w:70,r:150,b:-14,z:3,rot:-4},{img:'gift_red',w:60,r:-4,b:-10,z:3,rot:10}];
+ const box=d.createElement('div');box.className='nx-pile';if(mob)box.style.top='560px';box.setAttribute('aria-hidden','true');
  box.innerHTML=P.map((g,i)=>`<img src="${IMG(g.img)}" alt="" style="right:${g.r}px;bottom:${g.b}px;width:${g.w}px;z-index:${g.z};--rot:${g.rot}deg;animation-delay:${-i*1.3}s">`).join('');
  h.appendChild(box)})();
 /* houx et étoile dans les sections */

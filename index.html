@@ -235,15 +235,17 @@ html.js .statement:not(.in) .lips button{transform:scale(0)}
 
 </style>
 <style>
-.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#f1d2a8 url(img/hero_bg.webp) left center/cover;isolation:isolate}
-.hpic{position:absolute;top:0;bottom:0;right:0;aspect-ratio:1084/1451;height:100%;-webkit-mask-image:linear-gradient(90deg,#0000,#000 9%);mask-image:linear-gradient(90deg,#0000,#000 9%);will-change:transform}
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#e7dbe6 url(img/fond-paillettes-poster.webp) center/cover;isolation:isolate}
+.hglit{position:absolute;inset:0;z-index:0;pointer-events:none;background:#e7dbe6 url(img/fond-paillettes-poster.webp) center/cover}
+.hglit video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hpic{position:absolute;top:0;bottom:0;right:0;aspect-ratio:1084/1451;height:100%;will-change:transform}
 .hpic .in{position:absolute;inset:0;animation:hIn 2.4s cubic-bezier(.2,.7,.2,1) both,kb 16s 2.4s ease-in-out infinite alternate;transform-origin:62% 40%}
 @keyframes hIn{from{transform:scale(1.16);filter:blur(10px) brightness(1.15);opacity:.2}to{transform:none;filter:none;opacity:1}}
 @keyframes kb{to{transform:scale(1.045) translate(-.6%,-.4%)}}
 .hpic img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hmask{position:absolute;left:1.845%;top:31.36%;width:36.44%;height:16.2%;background:url(img/hero_mask.webp) 0 0/100% 100%;animation:reveal 1.6s 1.3s cubic-bezier(.65,0,.25,1) both}
-@keyframes reveal{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
-.hlight{position:absolute;inset:-10%;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(40% 30% at 20% 30%,#fff6d8,#0000 70%),radial-gradient(30% 40% at 10% 75%,#ffd48a,#0000 70%);animation:drift 9s ease-in-out infinite alternate;opacity:.9}
+.hmask{position:absolute;left:1.845%;top:31.36%;width:36.44%;height:16.2%;background:url(img/hero_txt.webp) 0 0/100% 100%;animation:reveal 1.6s 1.3s cubic-bezier(.65,0,.25,1) both}
+@keyframes reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.hlight{display:none;position:absolute;inset:-10%;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(40% 30% at 20% 30%,#fff6d8,#0000 70%),radial-gradient(30% 40% at 10% 75%,#ffd48a,#0000 70%);animation:drift 9s ease-in-out infinite alternate;opacity:.9}
 @keyframes drift{to{transform:translate(4%,-3%) scale(1.06);opacity:.55}}
 .hsheen{position:absolute;left:34%;top:33%;width:42%;height:27%;overflow:hidden;pointer-events:none;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(closest-side,#000 60%,#0000);mask-image:radial-gradient(closest-side,#000 60%,#0000)}
 .hsheen::before{content:"";position:absolute;top:-30%;bottom:-30%;width:22%;left:-40%;background:linear-gradient(100deg,#0000,#fff8e299 50%,#0000);transform:skewX(-18deg);animation:sheen 6s 3.2s ease-in-out infinite}
@@ -267,7 +269,7 @@ html.js .statement:not(.in) .lips button{transform:scale(0)}
  .hscroll{left:auto;top:auto;right:max(4vw,18px);bottom:34px;color:#fff}.hscroll i{background:linear-gradient(#fff,#fff0)}
 }
 @media(min-width:861px){
- .hpic{left:auto!important;right:0!important;top:0!important;bottom:auto!important;height:calc(100svh / .66)!important;width:auto!important;aspect-ratio:1084/1451;-webkit-mask-image:linear-gradient(90deg,#0000,#000 14%)!important;mask-image:linear-gradient(90deg,#0000,#000 14%)!important}
+ .hpic{left:auto!important;right:0!important;top:0!important;bottom:auto!important;height:calc(100svh / .66)!important;width:auto!important;aspect-ratio:1084/1451;-webkit-mask-image:none!important;mask-image:none!important}
  .hero::after{display:none!important}
  .hcopy{color:#2a1517!important}.hcopy .kick{color:#8a5a18!important}.hcopy .btn.ghost{color:#2a1517!important}.hcopy .htrust{color:#5b3b33}
  .hscroll{color:#2a1517!important}
@@ -277,16 +279,17 @@ html.js .statement:not(.in) .lips button{transform:scale(0)}
 header.lite{color:#2a1517}header.lite .logo span{color:#a87b2e}
 @media(max-width:860px){
  .hpic{right:auto;left:0;bottom:auto;height:auto;width:max(100%,calc(100svh*1084/1451));-webkit-mask-image:none;mask-image:none}
- .hero::after{content:"";position:absolute;inset:auto 0 0;height:56%;z-index:2;background:linear-gradient(#f1d2a800,#f3dcc0e6 30%,#f3dcc0fa 55%)}
+ .hero::after{content:"";position:absolute;inset:auto 0 0;height:56%;z-index:2;background:linear-gradient(#f6edf300,#f6edf3e6 30%,#f6edf3fa 55%)}
  .hcopy .kick{color:#6e4210}
  .hcopy{max-width:none;right:18px;bottom:28px}.hcopy .kick{margin-bottom:8px}.hcopy p.l{margin-bottom:16px;font-size:15px}
  .hscroll{display:none}
 }
-@media (prefers-reduced-motion:reduce){.hmask{display:none}}
+@media (prefers-reduced-motion:reduce){.hmask{animation:none}.hglit video{display:none}}
 </style>
 <section class="hero" id="hero" aria-label="Deux finis. Un seul tube.">
+ <div class="hglit" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="img/fond-paillettes-poster.webp"><source src="img/fond-paillettes-boucle.webm" type="video/webm"><source src="img/fond-paillettes-boucle.mp4" type="video/mp4"></video></div>
  <div class="hpic" id="hpic"><div class="in">
-  <img src="img/hero_full.webp" alt="Une femme aux cheveux bouclés tient trois gloss CUTE BEAUTY rouges près de ses lèvres. Texte : Deux finis. Un seul tube. Gloss 2 en 1." fetchpriority="high">
+  <img src="img/hero_cut.webp" alt="Une femme aux cheveux bouclés tient trois gloss CUTE BEAUTY rouges près de ses lèvres. Texte : Deux finis. Un seul tube. Gloss 2 en 1." fetchpriority="high">
   <div class="hmask" aria-hidden="true"></div>
   <div class="hlight" aria-hidden="true"></div>
   <div class="hsheen" aria-hidden="true"></div>
@@ -1099,6 +1102,6 @@ pick(0);
 </script>
 <script src="cart.js?v=3"></script>
 <script src="premium.js?v=3"></script>
-<script src="noel.js?v=6"></script>
+<script src="noel.js?v=7"></script>
 </body>
 </html>

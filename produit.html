@@ -198,10 +198,21 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .pv .fr{border-radius:22px;overflow:hidden;background:#1a0508;aspect-ratio:3/4;width:100%;max-width:440px;justify-self:center;box-shadow:0 30px 60px -30px #000c}
 .pv video{width:100%;height:100%;object-fit:cover;display:block}
 </style>
+<style>
+.pv .product-videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.pv .product-videos figure{margin:0;min-width:0}
+.pv .product-videos .fr{aspect-ratio:9/16;max-width:280px;margin:auto}
+.pv .product-videos video{object-fit:contain}
+.pv .product-videos figcaption{margin-top:10px;color:#f0dcd5;text-align:center;font-size:14px}
+@media(max-width:570px){.pv .product-videos{grid-template-columns:1fr}.pv .product-videos .fr{max-width:260px}}
+</style>
 <section class="pv band" id="video" aria-labelledby="pvt">
   <div class="wrap">
-    <div><h2 class="h2" id="pvt">Le gloss <span class="ser">en mouvement</span></h2><p>Les reflets du verre et l'éclat de chaque teinte, comme si vous l'aviez en main.</p></div>
-    <div class="fr"><video poster="img/film_affiche.webp" src="https://d8j0ntlcm91z4.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/hf_20261207_185617_51206200-5d94-4e78-8505-f9b9e44f2eba.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Quatre gloss 2 en 1 CUTE BEAUTY filmés en lumière de studio"></video></div>
+    <div><h2 class="h2" id="pvt">Le gloss <span class="ser">en vrai.</span></h2><p>Découvrez le tube double embout, les textures et l'étui dans les vidéos du fournisseur.</p><details style="margin-top:20px"><summary style="cursor:pointer;font-weight:700">Voir aussi le film studio</summary><div class="fr" style="margin-top:14px;max-width:260px"><video controls muted playsinline preload="none" poster="img/film_affiche.webp" src="https://d8j0ntlcm91z4.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/hf_20261207_185617_51206200-5d94-4e78-8505-f9b9e44f2eba.mp4" aria-label="Film studio de quatre gloss 2 en 1 Cute Beauty"></video></div></details></div>
+    <div class="product-videos">
+      <figure><div class="fr"><video controls muted playsinline preload="metadata" poster="img/gloss-demo-fournisseur.webp" src="img/gloss-demo-fournisseur.mp4" aria-label="Démonstration des deux finis du gloss sur la main"></video></div><figcaption>Les deux textures</figcaption></figure>
+      <figure><div class="fr"><video controls muted playsinline preload="metadata" poster="img/gloss-etui-fournisseur.webp" src="img/gloss-etui-fournisseur.mp4" aria-label="Présentation de l’étui Cute Beauty ouvert"></video></div><figcaption>L'emballage</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -275,11 +286,11 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 </style>
 <section class="band wrap" aria-label="À associer">
   <div class="xs">
-    <img src="img/baume.webp" alt="Baume à lèvres CUTE BEAUTY au curcuma et citron" loading="lazy">
+    <img src="img/baume-tube-face.webp" alt="Nouveau baume à lèvres Cute Beauty curcuma et citron, en tube de 8 g avec étui" loading="lazy">
     <div><p class="chip">Le duo parfait</p><h2 class="h2" style="margin-top:10px">Baume <span class="ser">curcuma &amp; citron</span></h2>
-    <p class="lead">À appliquer avant le gloss : il nourrit, hydrate et ravive l'éclat des lèvres sèches ou fragilisées par le froid.</p>
+    <p class="lead">Le nouveau baume au curcuma, au citron et aux huiles nourrissantes. À appliquer sur les lèvres propres et sèches, seul ou avant le gloss.</p>
     <div class="price"><strong style="font-size:26px">19,90 €</strong></div>
-    <a class="btn" href="https://cutebeauty.fr/products/baume-a-levre-curcuma-citron">Découvrir le baume</a></div>
+    <a class="btn" href="index.html#baume">Découvrir le nouveau baume</a></div>
   </div>
 </section>
 

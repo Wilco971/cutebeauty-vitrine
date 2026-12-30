@@ -5,14 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CUTE BEAUTY · La collection lèvres</title>
 <meta name="description" content="CUTE BEAUTY® : le gloss 2 en 1 mat & brillant en 10 duos, et le baume à lèvres curcuma & citron. Formules vegan, pour toutes les carnations.">
-<meta property="og:title" content="CUTE BEAUTY® · La collection lèvres"><meta property="og:description" content="Changez de fini, pas de tube. Gloss 2 en 1 et baume curcuma & citron."><meta property="og:image" content="img/v_deuxfinis.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Montserrat:wght@300;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<meta property="og:title" content="CUTE BEAUTY® · La collection lèvres"><meta property="og:description" content="Changez de fini, pas de tube. Gloss 2 en 1 et baume curcuma & citron."><meta property="og:image" content="https://wilco971.github.io/cutebeauty-vitrine/img/partage.jpg">
+<meta property="og:url" content="https://wilco971.github.io/cutebeauty-vitrine/">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Maquette : cachée de Google pour ne pas concurrencer la vraie boutique. À retirer à la mise en ligne. -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%237a0f1c'/%3E%3Cpath d='M12 66 L22 32 L36 52 L50 22 L64 52 L78 32 L88 66 Z M12 72 H88 V82 H12 Z' fill='%23f3c9a6'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
 <script>document.documentElement.classList.add('js')</script>
 <style>
 /* VOICE: maison de beauté chaleureuse et sûre d'elle — on raconte la marque avant de vendre.
    IDEA: un magazine de marque — couverture, édito, portfolio des duos, le rituel soin, le shooting.
-   PICTURE: les visuels de campagne pleine hauteur, le shooting des fêtes, les packshots du baume.
+   PICTURE: les visuels de campagne pleine hauteur, le shooting, les packshots du baume.
    COLOUR and TYPE: bordeaux, crème rosée, or du logo ; Playfair Display pour les titres, DM Sans pour le texte.
    LAYOUT: couverture plein écran, édito, deux produits, nuancier en portfolio, baume, galerie, appel à la boutique. */
 :root{color-scheme:light;--bg:#fbf7f4;--soft:#f3e6e0;--card:#fff;--ink:#2a1517;--mute:#76605d;--line:#ead9d2;--wine:#7a0f1c;--gold:#a87b2e}
@@ -44,6 +49,7 @@ header.on{background:#fbf7f4ee;backdrop-filter:blur(10px);color:var(--ink);box-s
 .logo{font:24px "DM Sans";letter-spacing:.02em;text-decoration:none;white-space:nowrap}.logo b{font-weight:700}.logo span{color:#e2c07a;color:color-mix(in srgb,var(--hink,#fff) 35%,#d9ae5a)}header.on .logo span{color:var(--gold)}
 .hd nav{display:flex;gap:24px;white-space:nowrap;font-size:15px;font-weight:500}.hd nav a{text-decoration:none;opacity:.85}.hd nav a:hover{opacity:1}
 .hd .btn{min-height:44px;padding:0 18px;font-size:15px}.hda{display:flex;gap:10px;align-items:center}
+@media(min-width:821px){header.lite .hd nav{background:#fffaf7e0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;padding:11px 22px;box-shadow:0 8px 24px -16px #2a151766}header.lite .hd nav a{opacity:1}}
 @media(max-width:820px){.hd nav{display:none}}
 .cover{position:relative;min-height:100svh;display:grid;align-items:end;color:#fff;overflow:hidden;background:#3a1015}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%;animation:zoom 14s ease-out both}
@@ -66,12 +72,11 @@ header.on{background:#fbf7f4ee;backdrop-filter:blur(10px);color:var(--ink);box-s
 </style>
 <header id="hd"><div class="wrap hd">
   <a class="logo" href="#haut" aria-label="CUTE BEAUTY, accueil"><b>CUTE</b><span>BEAUTY</span></a>
-  <nav aria-label="Navigation principale"><a href="#story">Les duos</a><a href="#offres">Offres Noël</a><a href="#collection3d">Collection</a><a href="#atelier">3D</a><a href="#quiz">Mon duo</a><a href="#marque">La marque</a><a href="#baume">Le baume</a></nav>
+  <nav aria-label="Navigation principale"><a href="#story">Les duos</a><a href="#collection3d">Collection</a><a href="#atelier">3D</a><a href="#quiz">Mon duo</a><a href="#marque">La marque</a><a href="#baume">Le baume</a></nav>
   <div class="hda"><a class="btn" href="produit.html">Acheter</a><button class="cb-cart" type="button" data-cart-open aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cb-n">0</span></button></div>
 </div></header>
 
 <main id="haut">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 .story{position:relative;height:100svh}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;color:var(--sink,#fff);isolation:isolate}
@@ -271,7 +276,7 @@ html.js .statement:not(.in) .lips button{transform:scale(0)}
 @media(min-width:861px){
  .hpic{left:auto!important;right:0!important;top:0!important;bottom:auto!important;height:calc(100svh / .66)!important;width:auto!important;aspect-ratio:1084/1451;-webkit-mask-image:none!important;mask-image:none!important}
  .hero::after{display:none!important}
- .hcopy{color:#2a1517!important}.hcopy .kick{color:#8a5a18!important}.hcopy .btn.ghost{color:#2a1517!important}.hcopy .htrust{color:#5b3b33}
+ .hcopy{color:#2a1517!important}.hcopy .kick{color:#5c3407!important}.hcopy .btn.ghost{color:#2a1517!important;background:#fffaf799}.hcopy .htrust{color:#33150f;opacity:1}
  .hscroll{color:#2a1517!important}
  header#hd.lite{color:#2a1517!important}header#hd.lite .logo span{color:#a87b2e!important}
 }
@@ -302,7 +307,7 @@ header.lite{color:#2a1517}header.lite .logo span{color:#a87b2e}
   <p class="kick">CUTE BEAUTY® · La collection lèvres</p>
   <p class="l">Un rouge mat d'un côté, un gloss de l'autre. Dix duos, du nude au rouge franc.</p>
   <div class="ctas"><a class="btn" href="produit.html">Acheter · 19,99 €</a><a class="btn ghost" href="#story">Voir les 10 duos</a></div>
-  <p class="htrust">Livraison 3 à 5 jours · Paiement sécurisé · Trio des fêtes −30 %</p>
+  <p class="htrust">Livraison 3 à 5 jours · Paiement sécurisé</p>
  </div>
  <span class="hscroll" aria-hidden="true">DÉFILER <i></i></span>
 </section>
@@ -366,81 +371,6 @@ html.js .coll:not(.in) .coll-it{opacity:0;transform:translateY(60px)}
 .coll-note{text-align:center;font-size:13px;color:var(--mute);margin:26px 18px 0}
 @media(max-width:700px){.coll-row{justify-content:flex-start}.coll-it{flex-basis:92px}}
 </style>
-<section class="ofr" id="offres" aria-labelledby="ofrT">
- <div class="ofA">
-  <img class="ofA-bg" src="img/offre_A.webp?v=2" alt="" aria-hidden="true">
-  <div class="ofA-tx">
-   <span class="ofPill">Offre de Noël</span>
-   <h2 id="ofrT">Trio des fêtes<br><em>3 gloss 2 en 1</em></h2>
-   <p class="ofA-p">Trois duos mat &amp; brillant, teintes au choix.</p>
-   <p class="ofPrice"><b>41,79 €</b><s>59,97 €</s><span>−30 %</span></p>
-   <a class="btn" href="produit.html">Composer mon trio</a>
-  </div>
- </div>
- <div class="ofB">
-  <div class="ofB-sc" aria-hidden="true">
-   <i class="bk"></i>
-   <img class="ofB-dec" src="img/offre_A.webp?v=2" alt="">
-   <img class="ofB-trio" src="img/offre_trio.webp" alt="">
-  </div>
-  <div class="ofB-tx">
-   <span class="ofLive"><i></i>En ce moment</span>
-   <p class="ofB-k">🎄 Édition limitée 🎁</p>
-   <p class="ofB-h"><span>Offres de</span> <b>Noël</b></p>
-   <p class="ofB-tag">Trio des fêtes −30 %</p>
-   <p class="ofB-s">Le duo 19,99 € · Le baume 19,90 € · Le trio 41,79 € au lieu de 59,97 €</p>
-   <p class="ofB-e">Fin de l'offre dans</p>
-   <div class="ofCd" id="ofCd" role="timer" aria-label="Temps restant avant la fin de l'offre"><div><b id="ofD">--</b><small>Jours</small></div><i>:</i><div><b id="ofH">--</b><small>H</small></div><i>:</i><div><b id="ofM">--</b><small>Min</small></div><i>:</i><div><b id="ofS" class="r">--</b><small>Sec</small></div></div>
-   <div class="ofB-cta"><a class="btn ofB-btn" href="produit.html">J'en profite</a><button class="ofB-l" type="button" data-add="53191492010347" data-name="Baume curcuma &amp; citron" data-variant="8 g" data-price="1990" data-img="img/baume.webp">Ajouter le baume · 19,90 €</button></div>
-  </div>
- </div>
-</section>
-<style>
-.ofr{max-width:1240px;margin:0 auto;padding:80px 24px 40px;display:grid;gap:28px}
-.ofA{position:relative;overflow:hidden;border-radius:28px;aspect-ratio:1200/525;background:radial-gradient(120% 90% at 55% 40%,#fbf4ee,#efe1d6);display:flex;align-items:center;box-shadow:0 30px 60px -40px #5a1a1a66}
-.ofA-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;pointer-events:none}
-.ofA-tx{position:absolute;z-index:2;left:49%;top:50%;transform:translate(-50%,-50%);width:min(400px,34%);text-align:center}
-.ofPill{display:inline-block;background:var(--wine);color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:9px 22px;border-radius:999px}
-.ofA h2{margin:16px 0 8px;color:#4a0f17;font-size:clamp(30px,3.6vw,50px)}
-.ofA-p{color:#6b4a45;margin:0 0 14px}
-.ofPrice{display:flex;justify-content:center;align-items:baseline;gap:12px;margin:0 0 22px;font-size:18px}
-.ofPrice b{font-size:34px;color:var(--wine)}.ofPrice s{color:#8f7671}.ofPrice span{background:#c9973f;color:#fff;font-weight:800;font-size:13px;padding:4px 9px;border-radius:6px}
-.ofA-trio{position:absolute;z-index:1;right:35%;bottom:-6px;height:66%;width:auto;filter:drop-shadow(0 14px 18px #4a141433);transform:rotate(-4deg)}
-.ofB{position:relative;overflow:hidden;border-radius:28px;background:#160c0a;color:#fff;box-shadow:0 30px 60px -36px #000a}
-.ofB-sc{position:relative;height:420px;background:radial-gradient(70% 90% at 50% 100%,#6b3a1d,#2a140c 60%,#160c0a);overflow:hidden}
-.ofB-sc .bk{position:absolute;inset:0;background:radial-gradient(circle at 12% 30%,#ffcf7a55 0 3px,transparent 14px),radial-gradient(circle at 25% 60%,#ffcf7a44 0 4px,transparent 18px),radial-gradient(circle at 78% 25%,#ffcf7a55 0 3px,transparent 16px),radial-gradient(circle at 90% 55%,#ff8a7a44 0 5px,transparent 20px),radial-gradient(circle at 62% 18%,#ffcf7a33 0 6px,transparent 24px),radial-gradient(circle at 40% 22%,#fff1c233 0 4px,transparent 20px);filter:blur(1px);animation:ofTw 4s ease-in-out infinite alternate}
-@keyframes ofTw{to{opacity:.55}}
-.ofB-sc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(#160c0a00,#160c0a)}
-.ofB-dec{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.ofB-trio{position:absolute;left:44%;bottom:6px;height:280px;transform:translateX(-50%);filter:drop-shadow(0 20px 24px #000a)}
-.ofB-tx{position:relative;text-align:center;padding:6px 24px 44px;margin-top:-30px}
-.ofLive{display:inline-flex;align-items:center;gap:10px;background:#d4262d;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:14px;padding:9px 20px;border-radius:999px;box-shadow:0 0 30px #d4262d77}
-.ofLive i{width:9px;height:9px;border-radius:50%;background:#fff;animation:ofP 1.2s infinite}@keyframes ofP{50%{opacity:.25}}
-.ofB-k{margin:16px 0 4px;letter-spacing:.24em;font-weight:700;font-size:14px;text-transform:uppercase}
-.ofB-h{margin:0;font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:clamp(46px,8vw,96px);line-height:1}.ofB-h span{background:linear-gradient(#fff,#b9b0ad);-webkit-background-clip:text;background-clip:text;color:transparent}.ofB-h b{font-weight:400;color:#e2262d}
-.ofB-tag{display:inline-block;margin:16px 0 12px;background:#d4262d;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:10px 22px;transform:rotate(-3deg);box-shadow:0 10px 30px -10px #d4262daa}
-.ofB-s{margin:0 auto 22px;max-width:640px;color:#e8dcd6}
-.ofB-e{margin:0 0 8px;letter-spacing:.24em;font-weight:800;font-size:14px;text-transform:uppercase}
-.ofCd{display:flex;justify-content:center;align-items:flex-start;gap:10px}.ofCd div{display:grid;min-width:64px}.ofCd b{font-size:clamp(38px,5vw,56px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}.ofCd b.r{color:#e2262d}.ofCd small{letter-spacing:.18em;font-weight:700;color:#bba9a3;text-transform:uppercase;font-size:12px}.ofCd i{color:#e2262d;font-size:34px;font-style:normal;margin-top:6px}
-.ofB-cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:26px}.ofB-btn{background:#fff;color:var(--wine)}
-.ofB-l{min-height:54px;padding:0 24px;border-radius:999px;border:1px solid #fff6;background:none;color:#fff;font:inherit;font-weight:700;cursor:pointer}.ofB-l:hover{background:#ffffff14}
-@media (max-width:860px){
- .ofr{padding:56px 14px 24px}
- .ofA{flex-direction:column;aspect-ratio:auto;padding:0 0 30px}
- .ofA-bg{position:relative;height:230px;object-position:100% 30%;order:-1}
- .ofA-trio{right:6%;bottom:auto;top:70px;height:170px}
- .ofA-tx{position:relative;left:auto;top:auto;transform:none;width:auto;margin:-10px 0 0;padding:0 20px}
- .ofB-sc{height:240px}.ofB-trio{height:180px;left:40%}.ofB-dec{object-position:62% 30%}
-}
-@media (prefers-reduced-motion:reduce){.ofB-sc .bk,.ofLive i{animation:none}}
-</style>
-<script>
-(()=>{const E=new Date(2026,11,24,23,59,59),p=n=>String(n).padStart(2,'0'),g=id=>document.getElementById(id);
-function t(){const d=Math.max(0,E-new Date()),s=Math.floor(d/1e3);if(!d){g('ofCd').closest('.ofB').querySelector('.ofB-e').textContent="L'offre est terminée";g('ofCd').hidden=true;return}
-g('ofD').textContent=p(Math.floor(s/86400));g('ofH').textContent=p(Math.floor(s%86400/3600));g('ofM').textContent=p(Math.floor(s%3600/60));g('ofS').textContent=p(s%60)}
-t();setInterval(t,1000)})();
-</script>
-
 <section class="coll" id="collection3d" aria-labelledby="c3T">
  <div class="hd3"><div><p class="kick">La collection</p><h2 id="c3T">Dix duos. <em>Un même éclat.</em></h2></div><p class="lead" style="margin:0">Touchez un tube pour l'ajouter au panier.</p></div>
  <div class="coll-row" id="collRow"></div>
@@ -571,15 +501,15 @@ t();setInterval(t,1000)})();
 <style>
 .film{background:radial-gradient(120% 90% at 50% 40%,#5a0c16,#2a060b);color:#fff;overflow:hidden}
 .film .sh{margin-bottom:clamp(24px,4vw,40px)}.film .kick{color:#e2c07a}.film h2 em{color:#f3c9a6}.film .lead{color:#f0dcd5}
-.film .frame{position:relative;max-width:980px;aspect-ratio:16/9;margin:0 auto;border-radius:28px;overflow:hidden;background:#1a0508;box-shadow:0 40px 80px -40px #000c,0 0 0 1px #ffffff1a}
-.film video{display:block;width:100%;height:100%;object-fit:contain}
+.film .frame{position:relative;max-width:460px;aspect-ratio:3/4;margin:0 auto;border-radius:28px;overflow:hidden;background:#1a0508;box-shadow:0 40px 80px -40px #000c,0 0 0 1px #ffffff1a}
+.film video{display:block;width:100%;height:100%;object-fit:cover}
 .film .ctas{display:flex;justify-content:center;margin-top:clamp(24px,4vw,36px)}.film .btn{background:#fff;color:var(--wine)}
 </style>
 <section class="film band" id="film" aria-labelledby="filmt">
   <div class="wrap">
     <div class="sh rv"><div><p class="kick">Le film</p><h2 id="filmt">Quatre duos <em>en lumière.</em></h2></div><p class="lead" style="margin:0">Les reflets du verre, l'éclat de chaque teinte : le gloss 2 en 1 comme en boutique.</p></div>
     <div class="frame rv">
-      <video src="https://d8j0ntlcm91z4.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/hf_20261207_185617_51206200-5d94-4e78-8505-f9b9e44f2eba.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Quatre gloss 2 en 1 CUTE BEAUTY, la caméra glisse lentement sur les flacons dans une lumière de studio"></video>
+      <video poster="img/film_affiche.webp" src="https://d8j0ntlcm91z4.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/hf_20261207_185617_51206200-5d94-4e78-8505-f9b9e44f2eba.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Quatre gloss 2 en 1 CUTE BEAUTY, la caméra glisse lentement sur les flacons dans une lumière de studio"></video>
     </div>
     <div class="ctas rv"><a class="btn" href="produit.html">Découvrir les 10 duos · 19,99 €</a></div>
   </div>
@@ -684,7 +614,7 @@ t();setInterval(t,1000)})();
 </style>
 <section class="shoot band" id="shooting">
   <div class="wrap">
-    <div class="rv"><p class="kick">Le shooting des fêtes</p><h2>Portés en vrai. <em>Sans filtre.</em></h2><p class="lead">Nos duos sur des femmes de tous les styles, en lumière naturelle. Touchez une photo pour l'agrandir.</p></div>
+    <div class="rv"><p class="kick">Le shooting</p><h2>Portés en vrai. <em>Sans filtre.</em></h2><p class="lead">Nos duos sur des femmes de tous les styles, en lumière naturelle. Touchez une photo pour l'agrandir.</p></div>
     <div class="mason" id="mason">
       <button type="button"><img src="img/s16.webp" alt="Portrait en robe de dentelle blanche, gloss rouge en main" loading="lazy"></button>
       <button type="button"><img src="img/s02.webp" alt="Trois gloss rouges tendus vers l'objectif" loading="lazy"></button>
@@ -718,7 +648,7 @@ t();setInterval(t,1000)})();
     <div><b>14 jours</b><p>Remboursement si le produit n'a pas été ouvert.</p></div>
   </div>
   <div class="final rv">
-    <div><h2>Trouvez <em>votre duo.</em></h2><p>Comparez les finis, choisissez votre teinte et profitez du trio des fêtes : 3 gloss pour 41,79 € au lieu de 59,97 €.</p><a class="btn" href="produit.html">Choisir mon gloss</a></div>
+    <div><h2>Trouvez <em>votre duo.</em></h2><p>Comparez les finis, choisissez votre teinte : un seul tube, deux façons de la porter.</p><a class="btn" href="produit.html">Choisir mon gloss</a></div>
     <img src="img/v_rosewood.webp" alt="Le duo Rosewood et Smoked Paprika" loading="lazy">
   </div>
 </section>
@@ -800,7 +730,7 @@ html.js .ft2.in .ft2-word g.w{transform:none;opacity:1}
   </div>
   <div class="ft2-hr"></div>
   <div class="ft2-cols">
-   <div><h3>La collection</h3><ul><li><a href="produit.html">Gloss 2 en 1</a></li><li><a href="index.html#duos">Le nuancier</a></li><li><a href="https://cutebeauty.fr/products/baume-a-levre-curcuma-citron">Baume curcuma &amp; citron</a></li><li><a href="https://cutebeauty.fr/products/2-in-1-gloss-cute-beauty%C2%AE">Trio des fêtes</a></li></ul></div>
+   <div><h3>La collection</h3><ul><li><a href="produit.html">Gloss 2 en 1</a></li><li><a href="index.html#duos">Le nuancier</a></li><li><a href="https://cutebeauty.fr/products/baume-a-levre-curcuma-citron">Baume curcuma &amp; citron</a></li></ul></div>
    <div><h3>La marque</h3><ul><li><a href="index.html#marque">Notre histoire</a></li><li><a href="index.html#shooting">Le shooting</a></li><li><a href="produit.html#avis">Avis clientes</a></li><li><a href="produit.html#faq">Questions fréquentes</a></li></ul></div>
    <div><h3>Informations</h3><ul><li><a href="https://cutebeauty.fr/pages/politique-d-expedition">Livraison</a></li><li><a href="https://cutebeauty.fr/pages/politique-de-retour-et-de-remboursement">Retours &amp; remboursements</a></li><li><a href="https://cutebeauty.fr/pages/conditions-generales-de-vente-cgv-nbsp">CGV</a></li><li><a href="https://cutebeauty.fr/pages/mention-legales">Mentions légales</a></li><li><a href="https://cutebeauty.fr/policies/privacy-policy">Confidentialité</a></li></ul></div>
    <div><h3>Suivre</h3><div class="ft2-soc"><a href="https://www.instagram.com/cutebeauty.fr" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor"/></svg></a><a href="https://www.facebook.com/profile.php?id=61591969344900" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2V2.2h-2.8C11 2.2 10.3 4.4 10.3 6v2.5H8V12h2.3v9.8H14V12h2.7l.4-3.5z"/></svg></a></div></div>
@@ -840,7 +770,7 @@ const S=[
  {k:'peach',m:'Peach',g:'Peach Bloom',mc:'YG27',gc:'CC18',b1:'#ef9077',b2:'#fdd5c5',ink:'#4a1610',w:['PEACH','BLOOM'],wc:'rgba(255,255,255,.5)',cm:'#ea7565',cg:'#f29a85',t:'Fraîche comme<br>l\'été.',d:'Un corail lumineux, frais comme un matin de juillet.',c:['Corail','Lumineux','Été']},
  {k:'rosewood',m:'Rosewood',g:'Smoked Paprika',mc:'YG17',gc:'CC15',b1:'#3f0f17',b2:'#7d2c37',ink:'#fbe9ea',w:['ROSE','WOOD'],wc:'rgba(255,255,255,.12)',cm:'#84313c',cg:'#6e2a2e',t:'Le velours<br>du soir.',d:'Un bois de rose profond, chic et enveloppant, mat ou laqué.',c:['Bordeaux','Velours','Élégant']},
  {k:'ginger',m:'Ginger',g:'Désert Sand',mc:'YG25',gc:'CC23',b1:'#c47258',b2:'#eeb49c',ink:'#3a160e',w:['DÉSERT','SAND'],wc:'rgba(255,255,255,.4)',cm:'#bf6854',cg:'#d08f86',t:'Chaleur<br>du désert.',d:'Un nude terracotta, doux et chaleureux, avec un gloss sablé.',c:['Terracotta','Nude chaud','Naturel']},
- {k:'poinsettia',m:'Poinsettia',g:'High Risk Red',mc:'YG03',gc:'CC24',b1:'#930c1b',b2:'#d9313c',ink:'#fff',w:['POIN','SETTIA'],wc:'rgba(255,255,255,.2)',cm:'#c6182e',cg:'#d9303a',t:'L\'éclat<br>des fêtes.',d:'Le rouge classique des grands soirs, en velours ou en laque.',c:['Rouge vrai','Fêtes','Iconique']},
+ {k:'poinsettia',m:'Poinsettia',g:'High Risk Red',mc:'YG03',gc:'CC24',b1:'#930c1b',b2:'#d9313c',ink:'#fff',w:['POIN','SETTIA'],wc:'rgba(255,255,255,.2)',cm:'#c6182e',cg:'#d9303a',t:'L\'éclat<br>du soir.',d:'Le rouge classique des grands soirs, en velours ou en laque.',c:['Rouge vrai','Fêtes','Iconique']},
  {k:'dusted',m:'Bombay Brown',g:'Dusted Clay',mc:'YG24',gc:'CC06',b1:'#6b2c1b',b2:'#b2603f',ink:'#fff3ea',w:['BOMBAY','BROWN'],wc:'rgba(255,255,255,.16)',cm:'#a54f38',cg:'#c97a5c',t:'Épicée,<br>assumée.',d:'Un brun cannelle profond, au fini chaud, qui a du caractère.',c:['Brun','Épicé','Caractère']},
  {k:'holly',m:'Holly Berry',g:'Fiery Red',mc:'YG10',gc:'CC05',b1:'#7e1a2f',b2:'#c84d5d',ink:'#fff',w:['HOLLY','BERRY'],wc:'rgba(255,255,255,.2)',cm:'#b13143',cg:'#d84a50',t:'Rouge baie,<br>cœur tendre.',d:'Un rouge framboise, romantique et lumineux.',c:['Framboise','Romantique','Lumineux']},
  {k:'molten',m:'Molten Lava',g:'Bossa Nova',mc:'YG02',gc:'CC19',b1:'#4f080b',b2:'#a8191c',ink:'#fff',w:['MOLTEN','LAVA'],wc:'rgba(255,255,255,.14)',cm:'#c21e21',cg:'#b82326',t:'Le rouge<br>qui brûle.',d:'Un rouge intense, profond comme la braise.',c:['Rouge profond','Intense','Glamour']}];
@@ -940,12 +870,12 @@ stage.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouc
 play();
 const st=$('statement');new IntersectionObserver(([e])=>{if(e.isIntersecting)st.classList.add('in')},{threshold:.12}).observe(st);
 $('lips').querySelectorAll('button').forEach((l,k)=>l.style.transitionDelay=(k*60)+'ms');
-const SK={dusted:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/857bdd3c-2401-45d4-a967-808f04834d44.webp',golden:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/59f9cad9-29bf-44ed-ad9b-9964f127a3cc.webp',ginger:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/77d9c126-771b-402a-97ee-bf4f58cfb914.webp',peach:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/c455a1e3-0595-420b-ac9d-91b388a9472e.webp',rosewood:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/248b5f0a-3f53-4533-938f-9667b3fce2f3.webp',fushia:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/6e804b17-8d44-4707-be37-15f4475daa1f.webp',holly:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/7f3a74fc-e8e3-4dac-ab34-dcf81ee26388.webp',poinsettia:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/022bf0a6-caae-4900-9ce7-2c490c348c1d.webp',molten:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/1759a07b-1717-42a4-9ca5-3a9a5ad85cf3.webp',tomato:'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/9b88e8da-6449-46dc-97cd-298f40048cbe.webp'};
-const LIP={'lm_rosewood':'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/75ab1dff-9357-459c-844a-e31a1df8b8c2.webp','lg_rosewood':'https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/ae1c69e9-3cfc-479e-8344-1577b1f31e37.webp'},lip=(t,k)=>LIP[t+'_'+k]||'img/'+t+'_'+k+'.webp';
+const PEAU=k=>'img/peau_'+k+'.webp';
+const lip=(t,k)=>'img/'+t+'_'+k+'.webp';
 let pkCur=0;
 function pick(i,anim){const s=S[i],pk=$('pick');pk.style.setProperty('--c',s.cm);
  ['pkT','pkM','pkG','pkS'].forEach(id=>{const im=$(id),n=im.cloneNode();im.replaceWith(n)});
- $('pkS').src=SK[s.k];$('pkS').alt='Simulation des teintes '+s.m+' (mat) et '+s.g+' (gloss) sur peau claire, mate et foncée';
+ $('pkS').src=PEAU(s.k);$('pkS').alt='Simulation des teintes '+s.m+' (mat) et '+s.g+' (gloss) sur peau claire, mate et foncée';
  $('pkT').src='img/s3d_'+s.k+'.webp?v=2';$('pkT').alt='Le tube '+s.m+' et '+s.g;
  $('pkM').src=lip('lm',s.k);$('pkM').alt='Lèvres en '+s.m+', fini mat';$('pkMn').textContent=s.m+' · '+s.mc;
  $('pkG').src=lip('lg',s.k);$('pkG').alt='Lèvres en '+s.g+', fini gloss';$('pkGn').textContent=s.g+' · '+s.gc;
@@ -1102,6 +1032,6 @@ pick(0);
 </script>
 <script src="cart.js?v=3"></script>
 <script src="premium.js?v=3"></script>
-<script src="noel.js?v=7"></script>
+
 </body>
 </html>

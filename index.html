@@ -597,7 +597,7 @@ html.js .coll:not(.in) .coll-it{opacity:0;transform:translateY(60px)}
 .bdetail video{display:block;max-height:430px;max-width:100%;width:auto;aspect-ratio:9/16;object-fit:contain;border-radius:16px}
 .bdetail figcaption{padding:18px 20px;line-height:1.55;color:#6b5236}.bdetail figcaption b{display:block;font:600 23px "Playfair Display",serif;color:#3a2410;margin-bottom:3px}
 @media(max-width:700px){.bdetail{grid-template-columns:1fr}.bdetail video{max-height:390px}}
- .bcampaign{margin-top:clamp(36px,6vw,68px)}.bcampaign h3{font:600 clamp(26px,4vw,40px) "Playfair Display",serif;margin:3px 0 16px}.bcampaign-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px)}.bcampaign-grid figure{margin:0}.bcampaign-grid img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 12px 30px -20px #593a2380}.bcampaign small{display:block;font-size:13px;color:#6b5236;margin-top:12px}@media(max-width:680px){.bcampaign-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bcampaign-grid figure:first-child{grid-column:1/-1;max-width:440px;margin-inline:auto}}
+ .bcampaign{margin-top:clamp(36px,6vw,68px)}.bcampaign-grid{display:grid;grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);align-items:stretch;gap:clamp(16px,3vw,34px)}.bcampaign-grid figure{margin:0;max-width:440px;margin-inline:auto;overflow:hidden;border-radius:22px;box-shadow:0 12px 30px -20px #593a2380}.bcampaign-grid img{display:block;width:100%;height:auto}.bcampaign-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,6vw,68px);border:1px solid #e7d4a9;border-radius:22px;background:#fff9ee}.bcampaign h3{font:600 clamp(28px,4vw,48px) "Playfair Display",serif;margin:8px 0 16px}.bcampaign-copy p{line-height:1.55}.bcampaign small{display:block;font-size:13px;color:#6b5236;margin-top:12px}@media(max-width:680px){.bcampaign-grid{grid-template-columns:1fr}.bcampaign-copy{grid-row:1}}
 .baume-info{margin-top:22px;padding:18px 20px;border:1px solid #e7d4a9;border-radius:16px;background:#fff8e6;max-width:72ch}.baume-info summary{font-weight:700;cursor:pointer}.baume-info p{margin:12px 0 0;line-height:1.6;color:#6b5236}
 </style>
 <section class="baume band" id="baume">
@@ -618,13 +618,14 @@ html.js .coll:not(.in) .coll-it{opacity:0;transform:translateY(60px)}
       <figure><div class="unbox"><video controls muted playsinline preload="metadata" poster="img/baume-etui-fournisseur.webp" src="img/baume-etui-fournisseur.mp4" aria-label="Vidéo fournisseur montrant le véritable étui du nouveau baume, de face et de dos"></video></div><figcaption><b>L’étui, en vrai</b>Découvrez les détails de l'emballage ouvert, dans la vidéo du fournisseur.</figcaption></figure>
     </div>
     <div class="bcampaign rv">
-      <p class="kick">Le rituel Cute Beauty</p><h3>Un soin à emporter partout.</h3>
       <div class="bcampaign-grid">
-        <figure><img src="img/b_rituel.webp" alt="Visuel de campagne : mannequin et nouveau tube de baume curcuma et citron avec son étui" width="900" height="1124" loading="lazy"></figure>
-        <figure><img src="img/b_partout.webp" alt="Visuel de campagne : mannequin présentant le nouveau tube fermé près de sa joue" width="900" height="1124" loading="lazy"></figure>
-        <figure><img src="img/b_geste.webp" alt="Visuel de campagne : nouveau tube fermé près des lèvres" width="900" height="1124" loading="lazy"></figure>
+        <figure><img src="img/b_partout.webp" alt="Visuel de campagne : mannequin présentant le nouveau tube fermé à côté de son visage" width="900" height="1124" loading="lazy"></figure>
+        <div class="bcampaign-copy">
+          <p class="kick">Le rituel Cute Beauty</p><h3>Un soin à emporter partout.</h3>
+          <p>Un tube de 8 g à glisser dans son sac, à porter seul ou avant votre gloss 2 en 1.</p>
+          <small>Visuel de campagne retouché pour présenter le nouveau format. Le tube est fermé ; les photos du fournisseur ci-dessus montrent le produit de référence.</small>
+        </div>
       </div>
-      <small>Visuels de campagne retouchés pour présenter le nouveau format. Le tube est présenté fermé, sans démonstration de l’applicateur.</small>
     </div>
     <details class="baume-info"><summary>Conseils et précautions</summary><p>Appliquer sur les lèvres propres et sèches aussi souvent que nécessaire. Usage externe uniquement. Éviter le contact avec les yeux. Tenir hors de portée des enfants.</p></details>
   </div>
